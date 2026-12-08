@@ -1,0 +1,186 @@
+# Chapitre 11 — Dépendances (injection)
+
+## 📁 Projet fil rouge — où en est-on ?
+
+```text
+todo_app/
+└── main.py        ← [MODIFIÉ] dépendances partagées et authentification par en-tête
+```
+
+Tous les codes vont dans **`todo_app/main.py`**.
+
+> 💡 Conseil d'architecture : les dépendances partagées (auth, DB) iront dans `app/dependencies.py` au chapitre 15.
+
+---
+
+## Objectifs
+
+- Comprendre le système d'injection de dépendances de FastAPI.
+- Partager de la logique entre routes.
+- Créer des sous-dépendances et des dépendances `yield`.
+- Utiliser des classes comme dépendances.
+
+---
+
+## 1. Qu'est-ce qu'une dépendance ?
+
+Une **dépendance** est une fonction (ou classe) dont votre *route* dépend. FastAPI l'exécute automatiquement et passe le résultat à votre fonction. C'est le mécanisme d'**injection de dépendances** (DI).
+
+**📄 `todo_app/main.py`**
+
+```python
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+app = FastAPI()
+
+
+def verif_token(x_token: Annotated[str | None, Header()] = None):
+    if x_token != "secret":
+        raise HTTPException(status_code=400, detail="X-Token invalide")
+    return x_token
+
+
+@app.get("/secure/")
+def secure(token: Annotated[str, Depends(verif_token)]):
+    return {"token": token}
+```
+
+**✅ Résultats attendus**
+
+```text
+GET /secure/                          -> 400  {"detail":"X-Token invalide"}
+GET /secure/ (x-token: bad)           -> 400  {"detail":"X-Token invalide"}
+GET /secure/ (x-token: secret)        -> 200  {"token":"secret"}
+```
+
+- `Depends(verif_token)` indique à FastAPI de **lancer** `verif_token`.
+- La valeur retournée est injectée dans `token`.
+- La dépendance peut recevoir ses **propres** paramètres (ici un `Header`).
+
+## 2. Dépendances partagées
+
+On extrait une logique commune (pagination, filtres, auth...) dans une dépendance :
+
+**📄 `todo_app/main.py`**
+
+```python
+def get_query(q: str | None = None):
+    return q or "defaut"
+
+
+@app.get("/sub/")
+def sub(q: Annotated[str, Depends(get_query)]):
+    return {"q": q}
+```
+
+**✅ Résultats attendus**
+
+```text
+GET /sub/          -> 200  {"q":"defaut"}
+GET /sub/?q=abc    -> 200  {"q":"abc"}
+```
+
+## 3. Sous-dépendances
+
+Une dépendance peut dépendre d'une autre :
+
+**📄 `todo_app/main.py`**
+
+```python
+def handler(q: Annotated[str, Depends(get_query)]):
+    return q
+
+
+@app.get("/sub2/")
+def sub2(q: Annotated[str, Depends(handler)]):
+    return {"q": q}
+```
+
+**✅ Résultat attendu** : `GET /sub2/?q=abc` → `{"q":"abc"}`. FastAPI résout la chaîne `sub2` → `handler` → `get_query`.
+
+## 4. Classes comme dépendances
+
+Une classe peut servir de dépendance : son constructeur reçoit les paramètres.
+
+**📄 `todo_app/main.py`**
+
+```python
+class CommonParams:
+    def __init__(self, skip: int = 0, limit: int = 10):
+        self.skip = skip
+        self.limit = limit
+
+
+@app.get("/items/")
+def read_items(commons: Annotated[CommonParams, Depends()]):
+    return {"skip": commons.skip, "limit": commons.limit}
+```
+
+**✅ Résultat attendu** : `GET /items/?skip=5&limit=20` → `{"skip":5,"limit":20}`.
+
+- `Depends()` sans argument sur une classe → FastAPI instancie la classe en lisant ses paramètres.
+- Réutilisable sur de nombreuses routes.
+
+## 5. Dépendances `yield` (setup / cleanup)
+
+Idéal pour ouvrir une ressource (session DB, connexion) puis la fermer :
+
+**📄 `todo_app/main.py`**
+
+```python
+async def get_db():
+    db = {"open": True}          # setup
+    try:
+        yield db                 # valeur injectée
+    finally:
+        db["open"] = False       # cleanup
+
+
+@app.get("/db/")
+def use_db(db: Annotated[dict, Depends(get_db)]):
+    return {"open": db["open"]}
+```
+
+**✅ Résultat attendu** : `GET /db/` → `{"open":true}` (le cleanup s'exécute après la réponse).
+
+Le code après `yield` s'exécute **après** la réponse (même en cas d'erreur). C'est la façon idiomatique de gérer les sessions SQLAlchemy (chapitre 14).
+
+## 6. Dépendances au niveau de l'application / routeur
+
+On peut appliquer des dépendances à toutes les routes :
+
+```python
+from fastapi import Depends, FastAPI
+
+app = FastAPI(dependencies=[Depends(verif_token)])
+
+
+# ou par routeur
+# router = APIRouter(dependencies=[Depends(verif_token)])
+```
+
+Utile pour imposer une authentification globale.
+
+## 7. Tester le graphe de dépendances
+
+```python
+@app.get("/debug/", dependencies=[Depends(verif_token)])
+def debug():
+    return {"ok": True}
+```
+
+**✅ Résultat attendu** : sans `x-token: secret` → `400` ; avec → `200 {"ok":true}`.
+
+## Points clés
+
+- `Depends(fonction)` injecte le résultat d'une fonction dans une route.
+- Les dépendances peuvent avoir leurs propres paramètres et dépendances.
+- Une classe peut être une dépendance (`Depends()` sans argument).
+- `yield` permet un setup/cleanup fiable (ressources, DB).
+- `dependencies=[...]` s'applique à l'app ou à un routeur.
+
+---
+
+⬅️ Précédent : [Formulaires et fichiers](10-formulaires-et-fichiers.md) | ➡️ Suivant : [Sécurité](12-securite.md)
