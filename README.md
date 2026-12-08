@@ -1,0 +1,160 @@
+# Cours complet FastAPI
+
+Cours structuré en chapitres sur **FastAPI**, le framework web Python moderne et rapide (haute performance), basé sur les standards **OpenAPI** et **JSON Schema**, dont la documentation est disponible sur <https://fastapi.tiangolo.com/learn/>.
+
+Chaque chapitre est autonome, contient des explications, des exemples de code exécutables et des points clés à retenir.
+
+---
+
+## Prérequis
+
+- Python 3.8+ (3.10+ recommandé)
+- Connaissances de base en Python (fonctions, types, classes)
+- Notions de HTTP (méthodes GET/POST, statuts, JSON)
+
+## Installation rapide
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Linux / macOS
+# .venv\Scripts\activate       # Windows
+
+pip install "fastapi[standard]"
+```
+
+Démarrer le serveur de développement :
+
+```bash
+fastapi dev main.py
+```
+
+Ou avec Uvicorn directement :
+
+```bash
+uvicorn main:app --reload
+```
+
+---
+
+## Plan du cours
+
+### Partie 1 — Fondamentaux
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 01 | [Introduction](01-introduction.md) | Qu'est-ce que FastAPI, pourquoi l'utiliser, écosystème |
+| 02 | [Premiers pas](02-premiers-pas.md) | Première application, routes, serveur de dev, doc auto |
+| 03 | [Paramètres de chemin](03-parametres-de-chemin.md) | Path parameters, types, ordre des routes |
+| 04 | [Paramètres de requête](04-parametres-de-requete.md) | Query parameters, valeurs par défaut, booléens |
+| 05 | [Corps de requête](05-corps-de-requete.md) | Request body, modèles Pydantic |
+
+### Partie 2 — Validation et modèles
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 06 | [Validations avancées](06-validations-avancees.md) | Query, Path, contraintes, métadonnées, alias |
+| 07 | [Modèles Pydantic](07-modeles-pydantic.md) | Modèles imbriqués, Field, types, exemples |
+| 08 | [Modèles de réponse](08-modeles-de-reponse.md) | response_model, filtrage, codes de statut, extra models |
+| 09 | [Gestion des erreurs](09-gestion-des-erreurs.md) | HTTPException, gestionnaires personnalisés |
+
+### Partie 3 — Entrées et sorties
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 10 | [Formulaires et fichiers](10-formulaires-et-fichiers.md) | Form data, upload de fichiers, headers/cookies |
+| 11 | [Dépendances](11-dependances.md) | Injection de dépendances, sous-dépendances, sécurité |
+| 12 | [Sécurité](12-securite.md) | OAuth2, JWT, mot de passe, scopes |
+
+### Partie 4 — Application et infrastructure
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 13 | [Middleware et CORS](13-middleware-et-cors.md) | Middleware, CORS, requêtes cross-origin |
+| 14 | [Bases de données SQL](14-bases-de-donnees-sql.md) | SQLAlchemy, sessions, CRUD, migrations |
+| 15 | [Structure d'application](15-structure-application.md) | APIRouter, organisation multi-fichiers |
+| 16 | [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md) | BackgroundTasks, events de démarrage/arrêt |
+| 17 | [Tests](17-tests.md) | TestClient, pytest, tests d'intégration |
+
+### Partie 5 — Performance et mise en production
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 18 | [Async / await](18-async.md) | async def, concurrence, bonnes pratiques |
+| 19 | [Déploiement](19-deploiement.md) | Uvicorn, Gunicorn, Docker, HTTPS, reverse proxy |
+
+---
+
+## Comment suivre ce cours
+
+1. Lis les chapitres dans l'ordre : chaque chapitre s'appuie sur les précédents.
+2. Crée le projet `todo_app/` au chapitre 02, puis **ajoute/modifie les fichiers indiqués** dans chaque chapitre.
+3. Ouvre <http://127.0.0.1:8000/docs> après chaque modification pour voir la documentation interactive (Swagger UI) évoluer.
+4. Termine chaque chapitre par la section **Points clés**.
+
+### Conventions de lecture
+
+Chaque chapitre utilise trois repères pour assurer le suivi du projet :
+
+- **📁 Projet fil rouge** (en tête de chapitre) : l'arborescence à jour, avec `[NOUVEAU]` / `[MODIFIÉ]` sur les fichiers du chapitre.
+- **📄 `chemin/fichier.py`** (au-dessus de chaque code) : le fichier exact où coller le code.
+- **✅ Résultat attendu** (après les codes) : la sortie réelle (JSON, statut HTTP, console) que vous devez observer.
+
+## Projet fil rouge
+
+Au fil du cours, nous construisons une API de gestion de tâches dans `todo_app/`. Elle démarre dans un seul `main.py`, ajoute des validations, de la sécurité, une base SQL, puis est **restructurée en package `app/`** (chapitre 15) avec tests et déploiement.
+
+Évolution de l'architecture :
+
+```text
+Ch. 02-13          Ch. 14 (SQL)         Ch. 15+ (package)
+todo_app/          todo_app/            todo_app/
+└── main.py        ├── main.py          ├── app/
+                   ├── database.py      │   ├── main.py
+                   ├── models.py        │   ├── database.py
+                   └── schemas.py       │   ├── models.py
+                                        │   ├── schemas.py
+                                        │   └── routers/
+                                        ├── tests/
+                                        ├── requirements.txt
+                                        └── Dockerfile
+```
+
+---
+
+## Vérification du code (tous les exemples sont testés)
+
+Chaque exemple de code du cours a été **exécuté et testé localement** via un harnais de tests dans le dossier [`_checks/`](_checks/). Un fichier de test correspond à chaque chapitre (`test_ch01.py` … `test_ch19.py`), plus `test_ch14_files.py` pour l'architecture multi-fichiers SQL. Ils vérifient le comportement réel de l'API avec `TestClient` (statuts HTTP, corps JSON, validation, etc.).
+
+Environnement validé :
+
+| Paquet | Version |
+|--------|---------|
+| Python | 3.12.3 |
+| fastapi | 0.165.2 |
+| pydantic | 2.14.4 |
+| starlette | 1.10.0 |
+| uvicorn | 0.56.0 |
+| sqlalchemy | 2.1.10 |
+| python-multipart | 0.0.34 |
+| passlib / bcrypt | 1.9.6 / 5.1.0 |
+| pyjwt | 2.15.1 |
+| httpx | 0.29.0 |
+| pytest | 9.2.0 |
+
+Reproduire la vérification :
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Lancer toute la suite de tests (19 chapitres + architecture multi-fichiers)
+pytest _checks -q
+```
+
+Résultat attendu : `20 passed`.
+
+> Notes issues des tests réels (adaptations par rapport aux anciens exemples de la doc) :
+> - Les listes de paramètres de requête doivent utiliser `Query(default=...)` (un simple `= None` ne lit pas les valeurs répétées sur FastAPI 0.165).
+> - Un unique `Body(...)` attend la valeur brute ; utilisez `Body(..., embed=True)` pour recevoir `{"cle": valeur}`.
+> - La constante de statut `422` s'appelle désormais `HTTP_422_UNPROCESSABLE_CONTENT` (l'ancienne `..._ENTITY` est dépréciée mais vaut toujours `422`).
