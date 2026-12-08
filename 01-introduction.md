@@ -18,26 +18,26 @@ Le code d'aperçu ci-dessous peut être testé dans un fichier isolé `exemple_i
 
 ## 1. Qu'est-ce que FastAPI ?
 
-**FastAPI** est un framework web Python moderne, conçu pour créer des **API HTTP** (REST, JSON) rapidement et avec moins de bugs.
+**FastAPI** est un framework web Python moderne, conçu pour créer des **API HTTP** (REST, JSON) rapidement et avec moins d'erreurs.
 
 Il repose sur deux briques majeures :
 
 - **Starlette** : pour la partie web (routes, requêtes/réponses, WebSocket, middleware).
 - **Pydantic** : pour la validation des données et la sérialisation via les *type hints* Python.
 
-FastAPI est de l'architecture **ASGI** (Asynchronous Server Gateway Interface), ce qui le rend compatible avec le code `async`/`await` et lui confère d'excellentes performances.
+FastAPI repose sur l'architecture **ASGI** (Asynchronous Server Gateway Interface), ce qui le rend compatible avec le code asynchrone (`async`/`await`) et lui confère d'excellentes performances.
 
 ## 2. Les points forts
 
 | Avantage | Explication |
 |----------|-------------|
 | **Rapide** | Très hautes performances, comparables à celles de Node.js et Go (grâce à Starlette/Uvicorn). |
-| **Rapide à développer** | Augmente fortement la productivité (moins de code, moins de bugs). |
-| **Moins de bugs** | Validation automatique des entrées et sorties par Pydantic. |
+| **Rapide à développer** | Augmente fortement la productivité (moins de code, moins d'erreurs). |
+| **Moins d'erreurs** | Validation automatique des entrées et sorties par Pydantic. |
 | **Intuitif** | Excellente autocomplétion dans les éditeurs grâce aux types Python. |
 | **Standard** | Documentation OpenAPI et JSON Schema générée automatiquement. |
-| **Documentation auto** | Interfaces Swagger UI et ReDoc fournies sans effort. |
-| **Typé** | Basé sur les annotations de types Python (PEP 484). |
+| **Documentation automatique** | Interfaces Swagger UI et ReDoc fournies sans effort. |
+| **Typé** | Fondé sur les annotations de types Python (PEP 484). |
 
 ## 3. Les standards respectés
 
@@ -91,16 +91,16 @@ En quelques lignes :
 - un paramètre de requête optionnel `q` ;
 - une documentation interactive disponible sur `/docs`.
 
-## 5. FastAPI vs autres frameworks
+## 5. FastAPI face aux autres frameworks
 
 | Framework | Style | Points distinctifs |
 |-----------|-------|--------------------|
-| **FastAPI** | ASGI, async | Types, validation auto, doc auto, très rapide |
-| **Flask** | WSGI, sync | Minimaliste, très flexible, pas de validation intégrée |
-| **Django / DRF** | WSGI/ASGI, "batteries included" | ORM, admin, énorme écosystème, plus lourd |
+| **FastAPI** | ASGI, asynchrone | Typage, validation automatique, documentation automatique, très rapide |
+| **Flask** | WSGI, synchrone | Minimaliste, très flexible, pas de validation intégrée |
+| **Django / DRF** | WSGI/ASGI, tout inclus | ORM, administration, vaste écosystème, plus lourd |
 | **Starlette** | ASGI, bas niveau | Base de FastAPI, sans la validation Pydantic |
 
-FastAPI est idéal pour les **API modernes**, les microservices, les backends de SPA/mobile, et les applications nécessitant de la performance et de la documentation automatique.
+FastAPI est idéal pour les **API modernes**, les microservices, les services serveur d'applications web ou mobiles, et les applications nécessitant de la performance et une documentation automatique.
 
 ## 6. Que faut-il pour commencer ?
 
@@ -123,7 +123,7 @@ Lancer l'application, ouvrir <http://127.0.0.1:8000/docs>, puis exécuter :
 ## Points clés
 
 - FastAPI = **Starlette** (web) + **Pydantic** (validation).
-- Basé sur les **types Python** → validation et doc automatiques.
+- Fondé sur les **types Python** → validation et documentation automatiques.
 - Respecte les standards **OpenAPI** et **JSON Schema**.
 - Idéal pour des API performantes, typées et bien documentées.
 

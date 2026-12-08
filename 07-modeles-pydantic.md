@@ -219,7 +219,7 @@ Tester dans `/docs` :
 
 - Les modèles peuvent **s'imbriquer** et contenir des **listes** d'autres modèles.
 - `Field` ajoute contraintes et métadonnées par champ.
-- Pydantic supporte les types riches (`UUID`, `datetime`, `set`, etc.).
+- Pydantic prend en charge les types riches (`UUID`, `datetime`, `set`, etc.).
 - `Body(embed=True)` enveloppe un modèle dans une clé.
 - `model_dump()` / `model_dump_json()` pour sérialiser (v2).
 

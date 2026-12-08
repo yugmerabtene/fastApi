@@ -52,9 +52,9 @@ def notify(email: str, background_tasks: BackgroundTasks):
 
 > Avec `TestClient`, les tâches de fond sont exécutées **avant** que le client reçoive la réponse (pratique pour tester).
 
-## 2. `BackgroundTasks` vs `async`
+## 2. `BackgroundTasks` et les fonctions asynchrones
 
-`add_task` accepte des fonctions **sync** ou **async** :
+`add_task` accepte des fonctions **synchrones** comme **asynchrones** :
 
 **Fichier : `todo_app/app/main.py`**
 
@@ -69,15 +69,14 @@ def notify_async(email: str, tasks: BackgroundTasks):
     return {"ok": True}
 ```
 
-Une fonction sync est exécutée dans un threadpool ; une fonction async dans la boucle d'événements.
+Une fonction synchrone est exécutée dans un pool de threads ; une fonction asynchrone dans la boucle d'événements.
 
 ## 3. Limites des tâches de fond
 
 - Elles vivent dans le **même processus** : si le serveur redémarre, elles sont perdues.
-- Elles ne sont **pas** distribuées sur plusieurs workers.
+- Elles ne sont **pas** réparties sur plusieurs processus de travail.
 - Aucune nouvelle tentative (*retry*) automatique.
-
-Pour des tâches robustes (retries, planification, multi-workers), utilisez une **file de messages** : Celery, RQ, Dramatiq, ARQ, etc.
+Pour des tâches robustes (nouvelles tentatives, planification, plusieurs processus de travail), utilisez une **file de messages** : Celery, RQ, Dramatiq, ARQ, etc.
 
 ## 4. `lifespan` : démarrage et arrêt
 
@@ -133,7 +132,7 @@ On accède ensuite à `app.state.modele` dans les routes.
 
 Avant `lifespan`, on utilisait `@app.on_event("startup")` et `@app.on_event("shutdown")`. Ces décorateurs sont **dépréciés** : préférez `lifespan`.
 
-## 7. Tester le démarrage/arrêt
+## 7. Tester le démarrage et l'arrêt
 
 Avec `TestClient` en gestionnaire de contexte, `lifespan` est déclenché :
 
@@ -167,7 +166,7 @@ aient eu lieu.
 
 - `BackgroundTasks.add_task(...)` exécute du code **après** la réponse.
 - Idéal pour e-mails, journaux, notifications non bloquantes.
-- Pour des tâches fiables/multi-workers : Celery, RQ, ARQ...
+- Pour des tâches fiables réparties sur plusieurs processus : Celery, RQ, ARQ...
 - `lifespan` gère démarrage (avant `yield`) et arrêt (après `yield`).
 - `@app.on_event` est déprécié au profit de `lifespan`.
 

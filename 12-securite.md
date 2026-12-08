@@ -128,7 +128,7 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
     return user
 ```
 
-## 6. L'endpoint `/token`
+## 6. La route `/token`
 
 On utilise `OAuth2PasswordRequestForm`, qui attend un formulaire `username` / `password` :
 

@@ -538,7 +538,7 @@ filtres, les statistiques, la suppression et les identifiants invalides.
 - Stocker `MONGO_URL` dans un gestionnaire de secrets.
 - Ajouter un utilisateur et des rôles.
 - Mettre en place des sauvegardes.
-- Servir l'API derrière HTTPS et un reverse proxy.
+- Servir l'API derrière HTTPS et un proxy inverse.
 - Superviser les erreurs et les temps de réponse.
 
 ## 12. Extensions

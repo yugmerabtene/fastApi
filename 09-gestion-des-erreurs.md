@@ -54,7 +54,7 @@ GET /items/5     -> 200  {"item_id":5}
 GET /items/404   -> 404  {"detail":"Item introuvable"}   + en-tête X-Error: not-found
 ```
 
-## 2. `HTTPException` vs `return`
+## 2. `HTTPException` ou `return`
 
 - **`return`** d'un dict → réponse `200` normale.
 - **`raise HTTPException`** → interrompt la requête et renvoie l'erreur.
@@ -156,7 +156,7 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
 
 **Résultat attendu** : `GET /route-inexistante` → texte brut du message, avec le bon statut (404).
 
-## 6. Réutiliser les handlers par défaut
+## 6. Réutiliser les gestionnaires par défaut
 
 Pour ajouter un traitement (log) **sans** écraser le rendu par défaut :
 

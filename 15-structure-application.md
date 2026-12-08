@@ -114,7 +114,7 @@ app/
 ├── database.py          # engine, SessionLocal, get_db
 ├── models.py            # modèles SQLAlchemy
 ├── schemas.py           # modèles Pydantic
-├── dependencies.py      # dépendances partagées (auth, db...)
+├── dependencies.py      # dépendances partagées (authentification, base de données...)
 └── routers/
     ├── __init__.py
     ├── items.py
@@ -143,7 +143,7 @@ Combinaison des préfixes : `prefix` du routeur + `prefix` de `include_router`. 
 
 ## 7. Séparer les dépendances
 
-On peut définir une dépendance commune (auth, DB) et l'appliquer à un routeur entier :
+On peut définir une dépendance commune (authentification, base de données) et l'appliquer à un routeur entier :
 
 **Fichier : `todo_app/app/routers/items.py`**
 

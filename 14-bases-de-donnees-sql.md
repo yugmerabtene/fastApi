@@ -9,7 +9,7 @@ todo_app/
 ├── database.py    ← [NOUVEAU] engine, session, get_db
 ├── models.py      ← [NOUVEAU] modèles ORM (tables)
 ├── schemas.py     ← [NOUVEAU] modèles Pydantic (I/O)
-├── main.py        ← [MODIFIÉ] routes CRUD utilisant la DB
+├── main.py        ← [MODIFIÉ] routes CRUD utilisant la base de données
 ```
 
 > Cette architecture multi-fichiers est vérifiée par `_checks/test_ch14_files.py` (et la variante « tout dans main.py » par `_checks/test_ch14.py`).
@@ -202,7 +202,7 @@ DELETE /items/1                               -> 204  (pas de contenu)
 
 ## 6. Version asynchrone
 
-Pour de meilleures performances, on peut utiliser SQLAlchemy async :
+Pour de meilleures performances, on peut utiliser SQLAlchemy en mode asynchrone :
 
 ```python
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine

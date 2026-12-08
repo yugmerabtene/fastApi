@@ -24,9 +24,9 @@ todo_app/
 ## Objectifs
 
 - Lancer une application en production avec Uvicorn.
-- Utiliser plusieurs workers.
+- Utiliser plusieurs processus de travail.
 - Conteneuriser avec Docker.
-- Mettre en place un reverse proxy et HTTPS.
+- Mettre en place un proxy inverse et HTTPS.
 - Configurer via variables d'environnement.
 
 ---
@@ -83,10 +83,10 @@ La CLI `fastapi` simplifie le lancement :
 
 ```bash
 fastapi run app/main.py                 # production
-fastapi run app/main.py --workers 4     # plusieurs workers
+fastapi run app/main.py --workers 4     # plusieurs processus de travail
 ```
 
-## 3. Plusieurs workers
+## 3. Plusieurs processus de travail
 
 Un seul processus = un seul cœur. Pour exploiter plusieurs cœurs :
 
@@ -94,7 +94,7 @@ Un seul processus = un seul cœur. Pour exploiter plusieurs cœurs :
 uvicorn app.main:app --workers 4
 ```
 
-Ou avec Gunicorn (gestionnaire de processus) + workers Uvicorn :
+Ou avec Gunicorn (gestionnaire de processus) et plusieurs processus Uvicorn :
 
 ```bash
 gunicorn app.main:app \
@@ -104,8 +104,8 @@ gunicorn app.main:app \
 ```
 
 - `-w 4` : 4 processus.
-- Règle empirique : `workers ≈ 2 × cœurs + 1` (à ajuster selon la charge).
-- Attention : l'état en mémoire **n'est pas partagé** entre workers (utilisez Redis/DB pour l'état partagé).
+- Règle empirique : `workers ≈ 2 × cœurs + 1` (à ajuster selon la charge). L'option `workers` désigne ici le nombre de processus de travail.
+- Attention : l'état en mémoire **n'est pas partagé** entre les processus de travail (utilisez Redis ou une base de données pour l'état partagé).
 
 ## 4. Docker
 
@@ -152,11 +152,11 @@ INFO:     Uvicorn running on http://0.0.0.0:8000
 
 Puis `curl http://127.0.0.1:8000/health` → `{"status":"ok"}`.
 
-## 5. Reverse proxy et HTTPS
+## 5. Proxy inverse et HTTPS
 
-En production, on place un **reverse proxy** devant Uvicorn :
+En production, on place un **proxy inverse** (*reverse proxy*) devant Uvicorn :
 
-- **Nginx**, **Traefik**, **Caddy**, ou un load balancer cloud.
+- **Nginx**, **Traefik**, **Caddy**, ou un répartiteur de charge dans le cloud.
 - Il gère le **TLS/HTTPS**, la compression, le cache, la limitation de débit (*rate limiting*).
 - Il transmet les requêtes à Uvicorn (souvent sur `127.0.0.1:8000`).
 
@@ -205,13 +205,13 @@ Variables : `DATABASE_URL`, `SECRET_KEY`, `DEBUG`... (insensibles à la casse).
 
 - **HTTPS** obligatoire.
 - Secrets en variables d'environnement / gestionnaire de secrets.
-- **Health check** (`/health`) pour le load balancer.
-- **Logs** structurés (JSON) et supervision (métriques, traces).
+- **Contrôle de santé** (`/health`) pour le répartiteur de charge.
+- **Journaux** structurés (JSON) et supervision (métriques, traces).
 - Définir des **limites de ressources** (CPU/RAM) par conteneur.
-- Figer les dépendances (`requirements.txt` / `uv.lock`) pour des builds reproductibles.
+- Figer les dépendances (`requirements.txt` / `uv.lock`) pour des constructions reproductibles.
 - Sauvegardes et migrations de base (Alembic).
 
-## 8. Health check
+## 8. Contrôle de santé
 
 **Fichier : `todo_app/app/main.py`**
 
@@ -223,7 +223,7 @@ def health():
 
 **Résultat attendu** : `GET /health` → `200 {"status":"ok"}`.
 
-Utilisé par Docker, Kubernetes ou le load balancer pour vérifier que l'instance répond.
+Utilisé par Docker, Kubernetes ou le répartiteur de charge pour vérifier que l'instance répond.
 
 ## Vérifier dans Swagger
 
@@ -238,11 +238,11 @@ politique de sécurité choisie.
 ## Points clés
 
 - Production : `uvicorn` (ou `fastapi run`) **sans** `--reload`.
-- Plusieurs **workers** pour utiliser tous les cœurs (`--workers`, Gunicorn).
-- L'état n'est **pas partagé** entre workers.
+- Plusieurs **processus de travail** pour utiliser tous les cœurs (`--workers`, Gunicorn).
+- L'état n'est **pas partagé** entre les processus de travail.
 - Docker : image `python:3.12-slim`, `CMD uvicorn app.main:app`.
-- Reverse proxy + HTTPS (Nginx, Traefik, Caddy).
-- Secrets et config via variables d'environnement.
+- Proxy inverse et HTTPS (Nginx, Traefik, Caddy).
+- Secrets et configuration via variables d'environnement.
 
 ---
 

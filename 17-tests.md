@@ -27,7 +27,7 @@ pip install pytest httpx
 
 - Tester une API FastAPI avec `TestClient` et `pytest`.
 - Comprendre `dependency_overrides`.
-- Structurer des tests fiables (DB de test, isolation).
+- Structurer des tests fiables (base de données de test, isolation).
 
 ---
 
@@ -99,7 +99,7 @@ def test_login_and_me():
 
 ## 4. `dependency_overrides` : isoler les dépendances
 
-On remplace une dépendance réelle (ex. session DB, service externe) par une version de test :
+On remplace une dépendance réelle (ex. session de base de données, service externe) par une version de test :
 
 **Fichier : `todo_app/tests/test_api.py`**
 
@@ -173,7 +173,7 @@ def override_get_db():
 app.dependency_overrides[get_db] = override_get_db
 ```
 
-**Résultat attendu** : les tests utilisent la DB en mémoire, la base réelle n'est jamais touchée.
+**Résultat attendu** : les tests utilisent une base de données en mémoire, la base réelle n'est jamais touchée.
 
 ## 6. Structures et fixtures pytest
 
@@ -208,7 +208,7 @@ def test_root(client):
 ## 7. Bonnes pratiques
 
 - Tester les cas **nominaux** et les cas **d'erreur** (401, 404, 422).
-- Surcharger les dépendances externes (DB, mail, services).
+- Surcharger les dépendances externes (base de données, courriel, services).
 - Vérifier le **schéma OpenAPI** si l'API est publique.
 - Garder les tests rapides et indépendants.
 
@@ -225,8 +225,8 @@ tests.
 
 - `TestClient` permet de tester sans serveur HTTP réel.
 - `pytest` organise et exécute les tests.
-- `app.dependency_overrides[...]` remplace une dépendance (DB, config...).
-- Une DB de test en mémoire (`StaticPool`) isole les tests.
+- `app.dependency_overrides[...]` remplace une dépendance (base de données, configuration...).
+- Une base de données de test en mémoire (`StaticPool`) isole les tests.
 - Les fixtures pytest centralisent l'initialisation.
 
 ---

@@ -87,7 +87,7 @@ python -m pip install pymongo
 ```
 
 PyMongo est le pilote officiel synchrone. Pour un usage asynchrone, on utilise
-`motor` ou le support async de PyMongo.
+`motor` ou la version asynchrone de PyMongo.
 
 ## 4. Se connecter
 

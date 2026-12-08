@@ -201,6 +201,26 @@ Swagger affiche :
 - les en-têtes ;
 - la commande `curl` équivalente.
 
+### Envoyer un fichier depuis Swagger
+
+Quand une route accepte un fichier (`File` ou `UploadFile`), Swagger affiche un
+champ de type fichier.
+
+1. Déplier la route, par exemple `POST /uploadfile/`.
+2. Cliquer sur **Try it out**.
+3. Dans le champ `file`, cliquer sur **Choose file** (ou **Choisir un fichier**
+   selon la langue du navigateur).
+4. Sélectionner un fichier préparé à l'avance. Par exemple, créer `a.txt` avec
+   le contenu `hello`, puis le choisir dans la boîte de dialogue.
+5. Cliquer sur **Execute**.
+6. Vérifier le code `200` et le corps JSON dans la section **Response**.
+
+Swagger envoie automatiquement la requête en `multipart/form-data`. Il ne faut
+pas saisir de JSON et il ne faut pas ajouter l'en-tête `Content-Type` à la main.
+
+Pour une route qui accepte plusieurs fichiers, cliquer sur **Add item** (ou
+**Ajouter un élément**) avant de choisir chaque fichier.
+
 ## 12. Lire les codes HTTP
 
 | Code | Sens |
@@ -287,6 +307,8 @@ réutiliser dans un script.
 - `fastapi dev main.py` lance le serveur avec rechargement.
 - Swagger UI est disponible sur `/docs`.
 - **Try it out** permet d'envoyer de vraies requêtes.
+- Pour un fichier, cliquer sur **Choose file** après **Try it out**, puis sur
+  **Execute**.
 - Les codes `200`, `201`, `204`, `404` et `422` couvrent la majorité des cas.
 - Le bouton **Authorize** gère l'authentification.
 - Swagger reste synchronisé avec le code, sans collection externe.

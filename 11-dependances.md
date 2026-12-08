@@ -9,7 +9,7 @@ todo_app/
 
 Tous les codes vont dans **`todo_app/main.py`**.
 
-> Conseil d'architecture : les dépendances partagées (auth, DB) iront dans `app/dependencies.py` au chapitre 15.
+> Conseil d'architecture : les dépendances partagées (authentification, base de données) iront dans `app/dependencies.py` au chapitre 15.
 
 ---
 
@@ -61,7 +61,7 @@ GET /secure/ (x-token: secret)        -> 200  {"token":"secret"}
 
 ## 2. Dépendances partagées
 
-On extrait une logique commune (pagination, filtres, auth...) dans une dépendance :
+On extrait une logique commune (pagination, filtres, authentification...) dans une dépendance :
 
 **Fichier : `todo_app/main.py`**
 
@@ -89,16 +89,16 @@ Une dépendance peut dépendre d'une autre :
 **Fichier : `todo_app/main.py`**
 
 ```python
-def handler(q: Annotated[str, Depends(get_query)]):
+def gestionnaire(q: Annotated[str, Depends(get_query)]):
     return q
 
 
 @app.get("/sub2/")
-def sub2(q: Annotated[str, Depends(handler)]):
+def sub2(q: Annotated[str, Depends(gestionnaire)]):
     return {"q": q}
 ```
 
-**Résultat attendu** : `GET /sub2/?q=abc` → `{"q":"abc"}`. FastAPI résout la chaîne `sub2` → `handler` → `get_query`.
+**Résultat attendu** : `GET /sub2/?q=abc` → `{"q":"abc"}`. FastAPI résout la chaîne `sub2` → `gestionnaire` → `get_query`.
 
 ## 4. Classes comme dépendances
 
@@ -123,19 +123,19 @@ def read_items(commons: Annotated[CommonParams, Depends()]):
 - `Depends()` sans argument sur une classe → FastAPI instancie la classe en lisant ses paramètres.
 - Réutilisable sur de nombreuses routes.
 
-## 5. Dépendances `yield` (setup / cleanup)
+## 5. Dépendances `yield` (préparation et libération)
 
-Idéal pour ouvrir une ressource (session DB, connexion) puis la fermer :
+Idéal pour ouvrir une ressource (session de base de données, connexion) puis la fermer :
 
 **Fichier : `todo_app/main.py`**
 
 ```python
 async def get_db():
-    db = {"open": True}          # setup
+    db = {"open": True}          # préparation
     try:
         yield db                 # valeur injectée
     finally:
-        db["open"] = False       # cleanup
+        db["open"] = False       # libération
 
 
 @app.get("/db/")
@@ -143,7 +143,7 @@ def use_db(db: Annotated[dict, Depends(get_db)]):
     return {"open": db["open"]}
 ```
 
-**Résultat attendu** : `GET /db/` → `{"open":true}` (le cleanup s'exécute après la réponse).
+**Résultat attendu** : `GET /db/` → `{"open":true}` (la libération s'exécute après la réponse).
 
 Le code après `yield` s'exécute **après** la réponse (même en cas d'erreur). C'est la façon idiomatique de gérer les sessions SQLAlchemy (chapitre 14).
 
@@ -188,7 +188,7 @@ Tester dans `/docs` :
 - `Depends(fonction)` injecte le résultat d'une fonction dans une route.
 - Les dépendances peuvent avoir leurs propres paramètres et dépendances.
 - Une classe peut être une dépendance (`Depends()` sans argument).
-- `yield` permet un setup/cleanup fiable (ressources, DB).
+- `yield` permet une préparation et une libération fiables des ressources (connexions, base de données).
 - `dependencies=[...]` s'applique à l'app ou à un routeur.
 
 ---

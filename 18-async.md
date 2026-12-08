@@ -5,8 +5,8 @@
 ```text
 todo_app/
 └── app/
-    ├── main.py          ← [MODIFIÉ] routes async
-    └── database.py      ← [MODIFIÉ — optionnel] version async de la DB
+    ├── main.py          ← [MODIFIÉ] routes asynchrones
+    └── database.py      ← [MODIFIÉ — optionnel] version asynchrone de la base
 ```
 
 > Comportement vérifié par `_checks/test_ch18.py`.
@@ -15,7 +15,7 @@ todo_app/
 
 ## Objectifs
 
-- Comprendre `async def` vs `def` dans FastAPI.
+- Comprendre la différence entre `async def` et `def` dans FastAPI.
 - Savoir quand utiliser l'asynchrone.
 - Éviter de bloquer la boucle d'événements.
 - Écrire des dépendances et bases de données asynchrones.
@@ -24,7 +24,7 @@ todo_app/
 
 ## 1. FastAPI est asynchrone (ASGI)
 
-FastAPI tourne sur un serveur **ASGI** (Uvicorn). Il gère une **boucle d'événements** (*event loop*) qui peut traiter plusieurs requêtes en parallèle, notamment quand elles attendent des entrées/sorties (réseau, disque, DB).
+FastAPI tourne sur un serveur **ASGI** (Uvicorn). Il gère une **boucle d'événements** (*event loop*) qui peut traiter plusieurs requêtes en parallèle, notamment lorsqu'elles attendent des entrées/sorties (réseau, disque, base de données).
 
 Deux types de fonctions de route :
 
@@ -53,17 +53,17 @@ GET /async  -> 200  {"type":"async"}
 GET /sync   -> 200  {"type":"sync"}
 ```
 
-- `async def` : exécutée **dans l'event loop**.
-- `def` (sync) : exécutée **dans un threadpool** par FastAPI, pour ne pas bloquer la boucle.
+- `async def` : la fonction s'exécute **dans la boucle d'événements**.
+- `def` (fonction synchrone) : FastAPI l'exécute **dans un pool de threads** (*threadpool*), pour ne pas bloquer la boucle.
 
 ## 2. Le piège du code bloquant
 
-Dans une fonction `async def`, **ne jamais** appeler du code bloquant directement (ex. `time.sleep`, lecture de gros fichier, requête réseau synchrone) : cela **gèle** toute la boucle et donc toutes les requêtes.
+Dans une fonction `async def`, **ne jamais** appeler du code bloquant directement (ex. `time.sleep`, lecture de gros fichier, requête réseau synchrone) : cela **bloque** toute la boucle, et donc toutes les requêtes.
 
 ```python
 import time
 
-# MAUVAIS : bloque l'event loop
+# MAUVAIS : bloque la boucle d'événements
 @app.get("/mauvais-async")
 async def mauvais():
     time.sleep(2)          # bloque toutes les requêtes pendant 2s
@@ -72,18 +72,18 @@ async def mauvais():
 
 Deux solutions :
 
-1. Utiliser une fonction `def` (FastAPI la place dans un threadpool) :
+1. Utiliser une fonction `def` : FastAPI l'exécute dans un pool de threads.
    ```python
    @app.get("/bon-sync")
    def bon_sync():
-       time.sleep(2)      # exécuté dans un thread, ne bloque pas la boucle
+       time.sleep(2)      # exécuté dans un thread séparé, sans bloquer la boucle
        return {"ok": True}
    ```
-2. Ou utiliser `await` avec une version non bloquante (`asyncio.sleep`, client httpx async, DB async...).
+2. Ou utiliser `await` avec une version non bloquante (`asyncio.sleep`, un client httpx asynchrone, une base de données asynchrone, etc.).
 
-## 3. Déporter du code bloquant : `run_in_threadpool`
+## 3. Exécuter du code bloquant dans un thread séparé : `run_in_threadpool`
 
-Si vous êtes dans une fonction `async` et devez appeler du code bloquant ponctuel, déportez-le dans un thread :
+Si vous êtes dans une fonction `async` et devez appeler ponctuellement du code bloquant, exécutez-le dans un thread séparé :
 
 **Fichier : `todo_app/app/main.py`**
 
@@ -107,16 +107,16 @@ async def threadpool():
 
 | Situation | Choisir |
 |-----------|---------|
-| Appels réseau/DB **async** disponibles | `async def` + `await` |
-| Bibliothèque **synchrone** (requests, vieux driver...) | `def` (threadpool) |
-| Code gourmand en CPU (CPU-bound) | `def` + processus séparé / worker (pas la boucle) |
+| Appels réseau ou base de données **asynchrones** disponibles | `async def` + `await` |
+| Bibliothèque **synchrone** (requests, ancien pilote...) | `def` (pool de threads) |
+| Code gourmand en CPU (*CPU-bound*) | `def` + processus séparé ou processus de travail (pas la boucle) |
 | Petite logique pure | `def` ou `async def` (peu importe) |
 
-> Le code **CPU-bound** (calculs lourds) ne gagne rien à utiliser `async` : utilisez des workers/processus.
+> Le code **gourmand en CPU** (calculs lourds) ne gagne rien à utiliser `async` : utilisez des processus de travail.
 
 ## 5. Dépendances asynchrones
 
-Une dépendance peut être `async` :
+Une dépendance peut être asynchrone :
 
 **Fichier : `todo_app/app/main.py`**
 
@@ -129,7 +129,7 @@ app = FastAPI()
 
 
 async def dep():
-    await asyncio.sleep(0)   # opération async (ex. requête DB)
+    await asyncio.sleep(0)   # opération asynchrone (ex. requête à la base de données)
     return "dep"
 
 
@@ -140,7 +140,7 @@ async def with_dep(value: str = Depends(dep)):
 
 **Résultat attendu** : `GET /dep` → `{"value":"dep"}`.
 
-FastAPI gère les dépendances sync et async de façon transparente.
+FastAPI gère de façon transparente les dépendances synchrones comme les dépendances asynchrones.
 
 ## 6. Clients HTTP asynchrones
 
@@ -161,9 +161,9 @@ async def proxy():
 
 ## 7. Base de données asynchrone — `database.py` (optionnel)
 
-SQLAlchemy async + driver async (ex. `aiosqlite` pour SQLite, `asyncpg` pour PostgreSQL) :
+SQLAlchemy asynchrone avec un pilote asynchrone (ex. `aiosqlite` pour SQLite, `asyncpg` pour PostgreSQL) :
 
-**Fichier : `todo_app/app/database.py`** (version async)
+**Fichier : `todo_app/app/database.py`** (version asynchrone)
 
 ```python
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -189,11 +189,11 @@ async def lister(db=Depends(get_db)):
     return result.scalars().all()
 ```
 
-**Résultat attendu** : liste des items, sans bloquer l'event loop.
+**Résultat attendu** : liste des items, sans bloquer la boucle d'événements.
 
-## 8. Tester des routes async
+## 8. Tester des routes asynchrones
 
-`TestClient` exécute aussi bien les routes sync qu'async ; aucun changement :
+`TestClient` exécute aussi bien les routes synchrones qu'asynchrones ; aucun changement :
 
 **Fichier : `todo_app/tests/test_async.py`**
 
@@ -220,11 +220,11 @@ Tester dans `/docs` :
 
 ## Points clés
 
-- `async def` = event loop ; `def` = threadpool.
-- Ne **jamais** bloquer la boucle avec du code synchrone dans `async def`.
-- Déportez le bloquant via `run_in_threadpool`, ou utilisez des libs async.
-- Le CPU-bound se traite avec des workers/processus, pas `async`.
-- Dépendances et DB peuvent être asynchrones.
+- `async def` s'exécute dans la boucle d'événements ; `def` dans un pool de threads.
+- Ne **jamais** bloquer la boucle avec du code synchrone dans une fonction `async def`.
+- Pour du code bloquant, utilisez `run_in_threadpool` ou une bibliothèque asynchrone.
+- Le code gourmand en CPU se traite avec des processus de travail, et non avec `async`.
+- Les dépendances et la base de données peuvent être asynchrones.
 
 ---
 

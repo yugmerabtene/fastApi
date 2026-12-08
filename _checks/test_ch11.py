@@ -30,7 +30,7 @@ async def get_db():
         db["open"] = False
 
 
-def handler(q: Annotated[str, Depends(get_query)]):
+def gestionnaire(q: Annotated[str, Depends(get_query)]):
     return q
 
 
@@ -50,7 +50,7 @@ def secure(token: Annotated[str, Depends(verif_token)]):
 
 
 @app.get("/sub/")
-def sub(q: Annotated[str, Depends(handler)]):
+def sub(q: Annotated[str, Depends(gestionnaire)]):
     return {"q": q}
 
 

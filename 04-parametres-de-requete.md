@@ -139,7 +139,7 @@ def lire_elements(q: list[str] | None = Query(default=None)):
 
 > Important : pour les listes de paramètres de requête, déclarez explicitement `Query(default=...)`. Un simple `= None` ou `= []` sans `Query` ne déclenche pas la lecture des valeurs répétées (comportement constaté sur FastAPI 0.165).
 
-## 6. Paramètres de chemin vs de requête
+## 6. Paramètres de chemin et paramètres de requête
 
 | Type | Emplacement | Exemple | Déclaration |
 |------|-------------|---------|-------------|
