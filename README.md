@@ -4,6 +4,16 @@ Cours structuré en chapitres sur **FastAPI**, le framework web Python moderne e
 
 Chaque chapitre est autonome, contient des explications, des exemples de code exécutables et des points clés à retenir.
 
+Ce cours fait partie d'un parcours en deux temps. Il suppose les bases du
+[cours Python](https://github.com/yugmerabtene/python) et approfondit le web, les
+API HTTP et les bases de données. Les deux cours gardent des projets séparés : le
+distributeur reste dans le cours Python, l'API de tâches reste ici.
+
+Les vérifications se font directement dans **Swagger UI**, la documentation
+interactive générée par FastAPI, sans installer d'outil externe. Le
+[guide VSCode et Swagger](00-guide-vscode-swagger.md) détaille la préparation de
+l'environnement et l'usage de Swagger.
+
 ---
 
 ## Prérequis
@@ -37,6 +47,12 @@ uvicorn main:app --reload
 ---
 
 ## Plan du cours
+
+### Démarrage
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 00 | [Guide VSCode et Swagger](00-guide-vscode-swagger.md) | Installation, environnement virtuel, lancement, vérification des routes |
 
 ### Partie 1 — Fondamentaux
 
@@ -82,26 +98,45 @@ uvicorn main:app --reload
 | 18 | [Async / await](18-async.md) | async def, concurrence, bonnes pratiques |
 | 19 | [Déploiement](19-deploiement.md) | Uvicorn, Gunicorn, Docker, HTTPS, reverse proxy |
 
+### Partie 6 — MongoDB et projet
+
+| # | Chapitre | Contenu |
+|---|----------|---------|
+| 20 | [MongoDB](20-mongodb.md) | PyMongo, documents, ObjectId, CRUD, index, agrégation |
+| 21 | [Projet : API de tâches avec MongoDB](21-projet-taches-mongodb.md) | Application complète, Swagger, tests, production |
+
+Le code du projet MongoDB se trouve dans [`todo_app_mongo/`](todo_app_mongo/) avec
+un [README](todo_app_mongo/README.md) pour l'installation et l'exécution.
+
 ---
 
 ## Comment suivre ce cours
 
-1. Lis les chapitres dans l'ordre : chaque chapitre s'appuie sur les précédents.
-2. Crée le projet `todo_app/` au chapitre 02, puis **ajoute/modifie les fichiers indiqués** dans chaque chapitre.
-3. Ouvre <http://127.0.0.1:8000/docs> après chaque modification pour voir la documentation interactive (Swagger UI) évoluer.
-4. Termine chaque chapitre par la section **Points clés**.
+1. Suis le [guide VSCode et Swagger](00-guide-vscode-swagger.md) pour préparer l'environnement.
+2. Lis les chapitres dans l'ordre : chaque chapitre s'appuie sur les précédents.
+3. Crée le projet `todo_app/` au chapitre 02, puis **ajoute/modifie les fichiers indiqués** dans chaque chapitre.
+4. Ouvre <http://127.0.0.1:8000/docs> après chaque modification pour voir la documentation interactive (Swagger UI) évoluer.
+5. Termine chaque chapitre par la section **Points clés**.
 
 ### Conventions de lecture
 
 Chaque chapitre utilise trois repères pour assurer le suivi du projet :
 
-- **📁 Projet fil rouge** (en tête de chapitre) : l'arborescence à jour, avec `[NOUVEAU]` / `[MODIFIÉ]` sur les fichiers du chapitre.
-- **📄 `chemin/fichier.py`** (au-dessus de chaque code) : le fichier exact où coller le code.
-- **✅ Résultat attendu** (après les codes) : la sortie réelle (JSON, statut HTTP, console) que vous devez observer.
+- **Projet fil rouge** (en tête de chapitre) : l'arborescence à jour, avec `[NOUVEAU]` / `[MODIFIÉ]` sur les fichiers du chapitre.
+- **Fichier : `chemin/fichier.py`** (au-dessus de chaque code) : le fichier exact où coller le code.
+- **Résultat attendu** (après les codes) : la sortie réelle (JSON, statut HTTP, console) que vous devez observer.
+- **Vérifier dans Swagger** (dans les chapitres concernés) : les manipulations à faire dans `/docs`.
 
 ## Projet fil rouge
 
-Au fil du cours, nous construisons une API de gestion de tâches dans `todo_app/`. Elle démarre dans un seul `main.py`, ajoute des validations, de la sécurité, une base SQL, puis est **restructurée en package `app/`** (chapitre 15) avec tests et déploiement.
+Au fil du cours, nous construisons une API de gestion de tâches dans `todo_app/`.
+Elle démarre dans un seul `main.py`, ajoute des validations, de la sécurité, une
+base SQL, puis est **restructurée en package `app/`** (chapitre 15) avec tests et
+déploiement.
+
+À partir du chapitre 20, une **variante MongoDB** est construite dans
+`todo_app_mongo/` pour ne pas casser l'exemple SQL. Le chapitre 21 l'utilise pour
+le projet final.
 
 Évolution de l'architecture :
 
@@ -117,13 +152,22 @@ todo_app/          todo_app/            todo_app/
                                         ├── tests/
                                         ├── requirements.txt
                                         └── Dockerfile
+
+Ch. 20-21 (MongoDB)
+todo_app_mongo/
+└── app/
+    ├── main.py
+    ├── database.py
+    ├── schemas.py
+    └── routers/
+        └── taches.py
 ```
 
 ---
 
 ## Vérification du code (tous les exemples sont testés)
 
-Chaque exemple de code du cours a été **exécuté et testé localement** via un harnais de tests dans le dossier [`_checks/`](_checks/). Un fichier de test correspond à chaque chapitre (`test_ch01.py` … `test_ch19.py`), plus `test_ch14_files.py` pour l'architecture multi-fichiers SQL. Ils vérifient le comportement réel de l'API avec `TestClient` (statuts HTTP, corps JSON, validation, etc.).
+Chaque exemple de code du cours a été **exécuté et testé localement** via un harnais de tests dans le dossier [`_checks/`](_checks/). Un fichier de test correspond à chaque chapitre (`test_ch01.py` … `test_ch19.py`), plus `test_ch14_files.py` pour l'architecture multi-fichiers SQL et `test_ch20_mongo.py` pour le projet MongoDB. Ils vérifient le comportement réel de l'API avec `TestClient` (statuts HTTP, corps JSON, validation, etc.).
 
 Environnement validé :
 
@@ -138,6 +182,8 @@ Environnement validé :
 | python-multipart | 0.0.34 |
 | passlib / bcrypt | 1.9.6 / 5.1.0 |
 | pyjwt | 2.15.1 |
+| pymongo | 4.20.2 |
+| mongomock | 4.3.0 |
 | httpx | 0.29.0 |
 | pytest | 9.2.0 |
 
@@ -148,11 +194,20 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Lancer toute la suite de tests (19 chapitres + architecture multi-fichiers)
+# Lancer toute la suite de tests (chapitres + architecture SQL + projet MongoDB)
 pytest _checks -q
 ```
 
-Résultat attendu : `20 passed`.
+Résultat attendu : `21 passed`.
+
+Le projet MongoDB possède en plus ses propres tests, qui utilisent `mongomock` :
+
+```bash
+cd todo_app_mongo
+python -m pytest tests -q
+```
+
+Résultat attendu : `7 passed`.
 
 > Notes issues des tests réels (adaptations par rapport aux anciens exemples de la doc) :
 > - Les listes de paramètres de requête doivent utiliser `Query(default=...)` (un simple `= None` ne lit pas les valeurs répétées sur FastAPI 0.165).

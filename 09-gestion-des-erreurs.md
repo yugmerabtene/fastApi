@@ -1,6 +1,6 @@
 # Chapitre 09 — Gestion des erreurs
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -24,7 +24,7 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 Pour signaler une erreur au client, levez `HTTPException` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from fastapi import FastAPI, HTTPException
@@ -47,7 +47,7 @@ def read_item(item_id: int):
 - `detail` : le message renvoyé (`{"detail": "..."}`).
 - `headers` : en-têtes HTTP supplémentaires.
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/5     -> 200  {"item_id":5}
@@ -65,7 +65,7 @@ On ne renvoie **jamais** une `HTTPException` ; on la **lève** (`raise`).
 
 Par défaut, une entrée invalide renvoie un `422` détaillé. On peut le remplacer en enregistrant un gestionnaire pour `RequestValidationError` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from fastapi import FastAPI, Request, status
@@ -83,7 +83,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 ```
 
-**✅ Résultat attendu** : `GET /items/abc` →
+**Résultat attendu** : `GET /items/abc` →
 
 ```json
 {
@@ -105,7 +105,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
 Pour une exception métier, définissez votre classe puis un gestionnaire :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from fastapi import FastAPI, Request
@@ -134,7 +134,7 @@ def read_unicorn(name: str):
     return {"unicorn_name": name}
 ```
 
-**✅ Résultat attendu** : `GET /unicorns/yolo` → `418` avec `{"message":"Oups ! yolo a fait une bêtise."}`.
+**Résultat attendu** : `GET /unicorns/yolo` → `418` avec `{"message":"Oups ! yolo a fait une bêtise."}`.
 
 Le gestionnaire est **asynchrone** (`async def`) et reçoit `request` et `exc`.
 
@@ -142,7 +142,7 @@ Le gestionnaire est **asynchrone** (`async def`) et reçoit `request` et `exc`.
 
 `HTTPException` de FastAPI hérite de celle de Starlette. Pour personnaliser **toutes** les erreurs HTTP (y compris les `404` de routes inexistantes) :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from fastapi.responses import PlainTextResponse
@@ -154,7 +154,7 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
     return PlainTextResponse(str(exc.detail), status_code=exc.status_code)
 ```
 
-**✅ Résultat attendu** : `GET /route-inexistante` → texte brut du message, avec le bon statut (404).
+**Résultat attendu** : `GET /route-inexistante` → texte brut du message, avec le bon statut (404).
 
 ## 6. Réutiliser les handlers par défaut
 
@@ -193,6 +193,16 @@ async def custom_validation_exception_handler(request, exc):
 | 422 | `HTTP_422_UNPROCESSABLE_CONTENT` | Validation échouée |
 | 500 | `HTTP_500_INTERNAL_SERVER_ERROR` | Erreur serveur |
 
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /items/5` : `200` ;
+- `GET /items/404` : `404`, en-tête `X-Error: not-found` ;
+- `GET /items/abc` : `422` avec le gestionnaire personnalisé ;
+- `GET /unicorns/yolo` : `418` ;
+- `GET /forbid/` : `403`.
+
 ## Points clés
 
 - `raise HTTPException(...)` interrompt la requête avec un statut d'erreur.
@@ -203,4 +213,4 @@ async def custom_validation_exception_handler(request, exc):
 
 ---
 
-⬅️ Précédent : [Modèles de réponse](08-modeles-de-reponse.md) | ➡️ Suivant : [Formulaires et fichiers](10-formulaires-et-fichiers.md)
+Précédent : [Modèles de réponse](08-modeles-de-reponse.md) | Suivant : [Formulaires et fichiers](10-formulaires-et-fichiers.md)

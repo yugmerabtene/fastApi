@@ -1,6 +1,6 @@
 # Chapitre 14 — Bases de données SQL
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 On introduit notre **première séparation en fichiers** pour la persistance :
 
@@ -12,7 +12,7 @@ todo_app/
 ├── main.py        ← [MODIFIÉ] routes CRUD utilisant la DB
 ```
 
-> 🧪 Cette architecture multi-fichiers est vérifiée par `_checks/test_ch14_files.py` (et la variante « tout dans main.py » par `_checks/test_ch14.py`).
+> Cette architecture multi-fichiers est vérifiée par `_checks/test_ch14_files.py` (et la variante « tout dans main.py » par `_checks/test_ch14.py`).
 
 Dépendance :
 
@@ -33,7 +33,7 @@ pip install sqlalchemy
 
 ## 1. Connexion et session — `database.py`
 
-**📄 `todo_app/database.py`** (nouveau)
+**Fichier : `todo_app/database.py`** (nouveau)
 
 ```python
 from sqlalchemy import create_engine
@@ -62,7 +62,7 @@ def get_db():
 
 ## 2. Modèle ORM — `models.py`
 
-**📄 `todo_app/models.py`** (nouveau)
+**Fichier : `todo_app/models.py`** (nouveau)
 
 ```python
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -84,7 +84,7 @@ Le style typé `Mapped[...]` / `mapped_column(...)` est le style moderne de SQLA
 
 ## 3. Schémas Pydantic — `schemas.py`
 
-**📄 `todo_app/schemas.py`** (nouveau)
+**Fichier : `todo_app/schemas.py`** (nouveau)
 
 ```python
 from pydantic import BaseModel
@@ -107,7 +107,7 @@ class ItemRead(BaseModel):
 
 ## 4. Créer les tables et les routes — `main.py`
 
-**📄 `todo_app/main.py`** (nouveau contenu)
+**Fichier : `todo_app/main.py`** (nouveau contenu)
 
 ```python
 from fastapi import Depends, FastAPI, HTTPException
@@ -147,7 +147,7 @@ def lire_item(item_id: int, db: Session = Depends(get_db)):
 
 > Selon que vous lancez depuis `todo_app/` ou `todo_app/app/`, les imports seront `from database import ...` ou `from .database import ...` (voir chapitre 15).
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 POST /items/  {"nom":"Clavier","prix":49.9}
@@ -169,7 +169,7 @@ Points importants :
 
 ## 5. Mise à jour et suppression
 
-**📄 `todo_app/main.py`** (ajout)
+**Fichier : `todo_app/main.py`** (ajout)
 
 ```python
 @app.patch("/items/{item_id}", response_model=ItemRead)
@@ -193,7 +193,7 @@ def supprimer_item(item_id: int, db: Session = Depends(get_db)):
     db.commit()
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 PATCH /items/1  {"nom":"Souris","prix":19.0}  -> 200  {"id":1,"nom":"Souris","prix":19.0}
@@ -226,6 +226,15 @@ Les routes deviennent `async def` et utilisent `await session.execute(...)` (voi
 - Paramétrer la connexion via variables d'environnement.
 - Indexer les colonnes filtrées/triées.
 
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `POST /items/` avec `{"nom":"Clavier","prix":49.9}` : `201` avec un `id` ;
+- `GET /items/` : liste contenant l'item ;
+- `GET /items/{id}` avec l'identifiant créé : `200` ;
+- `GET /items/999` : `404`.
+
 ## Points clés
 
 - Architecture : `database.py` (connexion), `models.py` (ORM), `schemas.py` (Pydantic).
@@ -236,4 +245,4 @@ Les routes deviennent `async def` et utilisent `await session.execute(...)` (voi
 
 ---
 
-⬅️ Précédent : [Middleware et CORS](13-middleware-et-cors.md) | ➡️ Suivant : [Structure d'application](15-structure-application.md)
+Précédent : [Middleware et CORS](13-middleware-et-cors.md) | Suivant : [Structure d'application](15-structure-application.md)

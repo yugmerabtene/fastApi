@@ -1,6 +1,6 @@
 # Chapitre 06 — Validations et métadonnées avancées
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -23,7 +23,7 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 Depuis les versions récentes, on recommande `Annotated` de `typing` pour séparer le **type** des **métadonnées** :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from typing import Annotated
@@ -38,7 +38,7 @@ def lire_items(
     return {"q": q}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/          -> 200  {"q":null}
@@ -52,7 +52,7 @@ GET /items/?q=ab     -> 422  (moins de 3 caractères)
 
 ## 2. Contraintes sur les paramètres de requête
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/items/")
@@ -72,7 +72,7 @@ def lire_items(
 | `max_length` | — | longueur maximale |
 | `pattern` | — | expression régulière |
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/?q=ab        -> 422  {"detail":[{"type":"string_too_short",...,"ctx":{"min_length":3}}]}
@@ -85,7 +85,7 @@ Pour les chaînes, `min_length`/`max_length` remplacent les anciens `min_items`/
 
 ## 3. Alias et dépréciation
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/items/")
@@ -95,7 +95,7 @@ def lire_items(
     return {"item_query": item_query}
 ```
 
-**✅ Résultat attendu** : `GET /items/?item-query=hello` → `{"item_query":"hello"}`.
+**Résultat attendu** : `GET /items/?item-query=hello` → `{"item_query":"hello"}`.
 
 - `alias="item-query"` : le nom externe dans l'URL (`?item-query=...`) tandis que le paramètre Python reste `item_query`.
 - `deprecated=True` : marque le paramètre comme obsolète dans la documentation.
@@ -104,7 +104,7 @@ def lire_items(
 
 `Path` fonctionne comme `Query` mais pour les segments d'URL :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from typing import Annotated
@@ -119,7 +119,7 @@ def lire_item(
     return {"item_id": item_id}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/5   -> 200  {"item_id":5}
@@ -142,7 +142,7 @@ GET /items/0   -> 422  {"detail":[{"type":"greater_than_equal",...,"ctx":{"ge":1
 
 ## 6. Combiner `Path` et `Query`
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/items/{item_id}")
@@ -156,7 +156,7 @@ def lire_item(
     return resultat
 ```
 
-**✅ Résultat attendu** : `GET /items/5?q=abc` → `{"item_id":5,"q":"abc"}`.
+**Résultat attendu** : `GET /items/5?q=abc` → `{"item_id":5,"q":"abc"}`.
 
 - `item_id` : chemin, requis, `ge=1`.
 - `q` : requête, optionnel, `max_length=50`.
@@ -178,6 +178,16 @@ Dans le schéma OpenAPI, les métadonnées apparaissent sous `schema` (visible s
 }
 ```
 
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /items/?q=abc&skip=0&limit=10` : `200` ;
+- `GET /items/?q=ab` : `422` (minimum 3 caractères) ;
+- `GET /items/?skip=-1` : `422` ;
+- `GET /items/?item-query=hello` : `item_query` vaut `hello` ;
+- `GET /items/0` : `422` (identifiant minimum 1).
+
 ## Points clés
 
 - `Annotated[type, Query(...)]` / `Path(...)` est le style moderne recommandé.
@@ -188,4 +198,4 @@ Dans le schéma OpenAPI, les métadonnées apparaissent sous `schema` (visible s
 
 ---
 
-⬅️ Précédent : [Corps de requête](05-corps-de-requete.md) | ➡️ Suivant : [Modèles Pydantic](07-modeles-pydantic.md)
+Précédent : [Corps de requête](05-corps-de-requete.md) | Suivant : [Modèles Pydantic](07-modeles-pydantic.md)

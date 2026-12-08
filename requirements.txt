@@ -9,5 +9,7 @@ python-multipart==0.0.34
 passlib[bcrypt]==1.9.6
 bcrypt==5.1.0
 pyjwt==2.15.1
+pymongo==4.20.2
+mongomock==4.3.0
 httpx==0.29.0
 pytest==9.2.0

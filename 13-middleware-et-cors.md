@@ -1,6 +1,6 @@
 # Chapitre 13 — Middleware et CORS
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -23,7 +23,7 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 Un **middleware** est une fonction exécutée **pour chaque requête**, avant la route, et pour chaque réponse, après. On s'en sert pour : les journaux (logs), la mesure du temps, l'ajout d'en-têtes, l'authentification globale, la compression, etc.
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 import time
@@ -42,7 +42,7 @@ async def add_process_time_header(request: Request, call_next):
     return response
 ```
 
-**✅ Résultat attendu** : toute réponse contient un en-tête `X-Process-Time` (ex. `0.0003`).
+**Résultat attendu** : toute réponse contient un en-tête `X-Process-Time` (ex. `0.0003`).
 
 - `call_next(request)` exécute la suite (autres middlewares + route) et renvoie la `Response`.
 - On peut lire la requête **avant**, et modifier la réponse **après**.
@@ -51,7 +51,7 @@ async def add_process_time_header(request: Request, call_next):
 
 Pour des middlewares réutilisables, on implémente la classe `BaseHTTPMiddleware` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from fastapi import Request
@@ -71,7 +71,7 @@ class TimingMiddleware(BaseHTTPMiddleware):
 app.add_middleware(TimingMiddleware)
 ```
 
-**✅ Résultat attendu** : les réponses portent aussi `X-Duration`.
+**Résultat attendu** : les réponses portent aussi `X-Duration`.
 
 `add_middleware` empile le middleware.
 
@@ -81,7 +81,7 @@ Le **CORS** (Cross-Origin Resource Sharing) permet à un navigateur d'autoriser 
 
 Sans configuration CORS, le navigateur bloque la réponse. On utilise `CORSMiddleware` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
@@ -114,7 +114,7 @@ Pour les requêtes non simples, le navigateur envoie d'abord une requête `OPTIO
 - Origine **non autorisée** (`Origin: http://evil.com`) → **aucun** en-tête `access-control-allow-origin` ; le navigateur bloque.
 - `allow_credentials=True` : **ne pas** combiner avec `allow_origins=["*"]` (le navigateur refuse `*` avec des identifiants, *credentials*). Listez explicitement les origines.
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET / (Origin: http://example.com)  -> access-control-allow-origin: http://example.com
@@ -133,7 +133,7 @@ En pratique : placez le CORS **en dernier** pour qu'il enveloppe tout, et les mi
 
 ## 6. Exemple : journalisation
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.middleware("http")
@@ -144,11 +144,23 @@ async def log_requests(request: Request, call_next):
     return response
 ```
 
-**✅ Résultat attendu** (console) :
+**Résultat attendu** (console) :
 
 ```text
 → GET /items/
 ← 200
+```
+
+## Vérifier dans Swagger
+
+Exécuter `GET /` dans `/docs`. Dans l'onglet des en-têtes de la réponse, vérifier
+la présence de `X-Process-Time`.
+
+CORS ne se teste pas depuis Swagger, car la requête part de la même origine que
+l'API. Utiliser `curl` :
+
+```bash
+curl -i -H "Origin: http://example.com" http://127.0.0.1:8000/
 ```
 
 ## Points clés
@@ -161,4 +173,4 @@ async def log_requests(request: Request, call_next):
 
 ---
 
-⬅️ Précédent : [Sécurité](12-securite.md) | ➡️ Suivant : [Bases de données SQL](14-bases-de-donnees-sql.md)
+Précédent : [Sécurité](12-securite.md) | Suivant : [Bases de données SQL](14-bases-de-donnees-sql.md)

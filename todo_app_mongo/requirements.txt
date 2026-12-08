@@ -1,0 +1,7 @@
+fastapi[standard]==0.165.2
+pymongo==4.20.2
+
+# Tests locaux sans serveur MongoDB
+mongomock==4.3.0
+pytest==9.2.0
+httpx==0.29.0

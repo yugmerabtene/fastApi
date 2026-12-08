@@ -1,6 +1,6 @@
 # Chapitre 07 — Modèles Pydantic avancés
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -9,7 +9,7 @@ todo_app/
 
 Tous les codes vont dans **`todo_app/main.py`**.
 
-> 💡 Conseil d'architecture : dans un vrai projet, les modèles Pydantic vivent dans `schemas.py` et les modèles ORM dans `models.py`. Nous ferons ce découpage au chapitre 15. Ici, on reste dans `main.py` pour la lisibilité.
+> Conseil d'architecture : dans un vrai projet, les modèles Pydantic vivent dans `schemas.py` et les modèles ORM dans `models.py`. Nous ferons ce découpage au chapitre 15. Ici, on reste dans `main.py` pour la lisibilité.
 
 ---
 
@@ -26,7 +26,7 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 Un modèle peut contenir un autre modèle :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from pydantic import BaseModel
@@ -55,11 +55,11 @@ Le JSON accepté :
 }
 ```
 
-**✅ Résultat attendu** : l'`image` est validée récursivement ; une `image` mal formée renvoie `422`.
+**Résultat attendu** : l'`image` est validée récursivement ; une `image` mal formée renvoie `422`.
 
 ## 2. Listes et ensembles de modèles
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 class Offre(BaseModel):
@@ -76,7 +76,7 @@ def creer_images(images: list[Image]):
     return images
 ```
 
-**✅ Résultat attendu** : `POST /images/multiple/` avec `[{"url":"u","nom":"n"},{"url":"u2","nom":"n2"}]` →
+**Résultat attendu** : `POST /images/multiple/` avec `[{"url":"u","nom":"n"},{"url":"u2","nom":"n2"}]` →
 
 ```json
 [{"url":"u","nom":"n"},{"url":"u2","nom":"n2"}]
@@ -86,7 +86,7 @@ def creer_images(images: list[Image]):
 
 `Field` ajoute des validations et des métadonnées aux **champs** d'un modèle :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from pydantic import BaseModel, Field
@@ -113,7 +113,7 @@ class Item(BaseModel):
 
 > En Pydantic v2, `Field` remplace certains mots-clés : `min_items` → `min_length`, `allow_mutation` → `frozen`, etc.
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 PUT prix=49.9  -> 200
@@ -125,7 +125,7 @@ description de 301 caractères -> 422  (max_length=300)
 
 Pydantic gère nativement de nombreux types :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from datetime import datetime
@@ -143,13 +143,13 @@ class Evenement(BaseModel):
 - `datetime` : lecture ISO 8601 (`2026-01-01T10:00:00`).
 - `set[str]` : dédoublonne les valeurs (utile pour les tags).
 
-**✅ Résultat attendu** pour `tags: ["a","b","a"]` → `["a","b"]` dans la réponse (l'ordre peut varier, un `set` n'étant pas ordonné).
+**Résultat attendu** pour `tags: ["a","b","a"]` → `["a","b"]` dans la réponse (l'ordre peut varier, un `set` n'étant pas ordonné).
 
 ## 5. Insertion d'un modèle dans le corps
 
 ### Cas normal
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.put("/items/{item_id}")
@@ -163,7 +163,7 @@ Le corps attendu est **directement** l'objet `Item` :
 {"nom": "Clavier", "prix": 49.9}
 ```
 
-**✅ Résultat attendu** :
+**Résultat attendu** :
 
 ```json
 {"item_id":9,"nom":"Clavier","description":null,"prix":49.9,"taxe":null,"tags":[],"image":null}
@@ -173,7 +173,7 @@ Le corps attendu est **directement** l'objet `Item` :
 
 Si vous voulez un corps du type `{"item": {...}}`, utilisez `Body(embed=True)` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from typing import Annotated
@@ -188,7 +188,7 @@ def maj_item_embed(item_id: int, item: Annotated[Item, Body(embed=True)]):
 
 Corps attendu : `{"item": {"nom": "Souris", "prix": 5.0}}`.
 
-**✅ Résultat attendu** :
+**Résultat attendu** :
 
 ```json
 {"item_id":3,"nom":"Souris","description":null,"prix":5.0,"taxe":null,"tags":[],"image":null}
@@ -205,6 +205,16 @@ Item.model_validate({...}) # -> Item (validation manuelle)
 
 En Pydantic v1 c'était `dict()`, `json()` et `parse_obj()`.
 
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `PUT /items/9` avec un modèle imbriqué (`image`, `tags`) : `200` ;
+- `PUT /items/9` avec `prix` à `0` : `422` ;
+- `POST /offres/` avec une liste d'items : `200` ;
+- `POST /images/multiple/` avec une liste d'images : `200` ;
+- `PUT /items-embed/3` avec `{"item":{"nom":"Souris","prix":5.0}}` : `200`.
+
 ## Points clés
 
 - Les modèles peuvent **s'imbriquer** et contenir des **listes** d'autres modèles.
@@ -215,4 +225,4 @@ En Pydantic v1 c'était `dict()`, `json()` et `parse_obj()`.
 
 ---
 
-⬅️ Précédent : [Validations avancées](06-validations-avancees.md) | ➡️ Suivant : [Modèles de réponse](08-modeles-de-reponse.md)
+Précédent : [Validations avancées](06-validations-avancees.md) | Suivant : [Modèles de réponse](08-modeles-de-reponse.md)

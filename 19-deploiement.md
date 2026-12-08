@@ -1,6 +1,6 @@
 # Chapitre 19 — Déploiement
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 On ajoute les fichiers de production :
 
@@ -17,7 +17,7 @@ todo_app/
 └── Dockerfile          ← [NOUVEAU]
 ```
 
-> 🧪 Le lancement réel a été vérifié par `_checks/test_ch19.py` : un serveur `uvicorn` est démarré, puis `GET /` et `GET /docs` sont interrogés.
+> Le lancement réel a été vérifié par `_checks/test_ch19.py` : un serveur `uvicorn` est démarré, puis `GET /` et `GET /docs` sont interrogés.
 
 ---
 
@@ -49,14 +49,14 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 - `--host 0.0.0.0` écoute sur toutes les interfaces.
 - `--reload` est réservé au **développement**.
 
-**✅ Résultat attendu (démarrage)**
+**Résultat attendu (démarrage)**
 
 ```text
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 INFO:     Application startup complete.
 ```
 
-**✅ Résultat attendu (test)** — cas minimal validé dans le cours :
+**Résultat attendu (test)** — cas minimal validé dans le cours :
 
 ```python
 # deploy_app.py
@@ -109,7 +109,7 @@ gunicorn app.main:app \
 
 ## 4. Docker
 
-**📄 `todo_app/Dockerfile`** (nouveau)
+**Fichier : `todo_app/Dockerfile`** (nouveau)
 
 ```dockerfile
 FROM python:3.12-slim
@@ -126,7 +126,7 @@ EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-**📄 `todo_app/requirements.txt`** (nouveau)
+**Fichier : `todo_app/requirements.txt`** (nouveau)
 
 ```
 fastapi[standard]
@@ -142,7 +142,7 @@ docker build -t mon-api .
 docker run -p 8000:8000 mon-api
 ```
 
-**✅ Résultat attendu**
+**Résultat attendu**
 
 ```text
 Successfully built ...
@@ -182,7 +182,7 @@ server {
 
 Ne codez jamais les secrets. Utilisez `pydantic-settings` :
 
-**📄 `todo_app/app/config.py`** (recommandé)
+**Fichier : `todo_app/app/config.py`** (recommandé)
 
 ```python
 from pydantic_settings import BaseSettings
@@ -213,7 +213,7 @@ Variables : `DATABASE_URL`, `SECRET_KEY`, `DEBUG`... (insensibles à la casse).
 
 ## 8. Health check
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 @app.get("/health")
@@ -221,9 +221,19 @@ def health():
     return {"status": "ok"}
 ```
 
-**✅ Résultat attendu** : `GET /health` → `200 {"status":"ok"}`.
+**Résultat attendu** : `GET /health` → `200 {"status":"ok"}`.
 
 Utilisé par Docker, Kubernetes ou le load balancer pour vérifier que l'instance répond.
+
+## Vérifier dans Swagger
+
+Une fois le serveur lancé, ouvrir <http://127.0.0.1:8000/docs> et exécuter :
+
+- `GET /` : `{"message":"deploy ok"}` ;
+- `GET /health` : `{"status":"ok"}`.
+
+En production, vérifier aussi que `/docs` est accessible ou désactivé selon la
+politique de sécurité choisie.
 
 ## Points clés
 
@@ -236,4 +246,4 @@ Utilisé par Docker, Kubernetes ou le load balancer pour vérifier que l'instanc
 
 ---
 
-⬅️ Précédent : [Async / await](18-async.md) | 🏁 Fin du cours — retour au [sommaire](README.md)
+Précédent : [Async / await](18-async.md) | Suivant : [MongoDB](20-mongodb.md)

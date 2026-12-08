@@ -1,6 +1,6 @@
 # Chapitre 12 — Sécurité (OAuth2, JWT, mots de passe)
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -40,7 +40,7 @@ Le flux classique :
 
 On ne stocke **jamais** un mot de passe en clair.
 
-**📄 `todo_app/security.py`** (ou `main.py`)
+**Fichier : `todo_app/security.py`** (ou `main.py`)
 
 ```python
 from passlib.context import CryptContext
@@ -51,7 +51,7 @@ hashed = pwd_context.hash("wonderland")        # stocké en base
 ok = pwd_context.verify("wonderland", hashed)  # True
 ```
 
-**✅ Résultat attendu** : `ok` vaut `True`.
+**Résultat attendu** : `ok` vaut `True`.
 
 > bcrypt limite l'entrée à 72 octets. Pour des phrases longues, on les pré-hache (par ex. SHA-256) avant bcrypt, ou on choisit un autre schéma (argon2).
 
@@ -59,7 +59,7 @@ ok = pwd_context.verify("wonderland", hashed)  # True
 
 `OAuth2PasswordBearer` déclare la sécurité et sait extraire le token de l'en-tête `Authorization: Bearer ...` :
 
-**📄 `todo_app/security.py`** (ou `main.py`)
+**Fichier : `todo_app/security.py`** (ou `main.py`)
 
 ```python
 from fastapi.security import OAuth2PasswordBearer
@@ -72,7 +72,7 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 ## 4. Créer et décoder un JWT (PyJWT)
 
-**📄 `todo_app/security.py`**
+**Fichier : `todo_app/security.py`**
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -97,7 +97,7 @@ def decode_token(token: str) -> dict:
 
 ## 5. La dépendance d'authentification
 
-**📄 `todo_app/security.py`**
+**Fichier : `todo_app/security.py`**
 
 ```python
 from typing import Annotated
@@ -132,7 +132,7 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
 
 On utilise `OAuth2PasswordRequestForm`, qui attend un formulaire `username` / `password` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from typing import Annotated
@@ -178,17 +178,17 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
     return Token(access_token=token, token_type="bearer")
 ```
 
-**✅ Résultat attendu** (`POST /token` avec `username=alice&password=wonderland`) :
+**Résultat attendu** (`POST /token` avec `username=alice&password=wonderland`) :
 
 ```json
 {"access_token":"eyJhbGciOiJIUzI1NiIsInR5c...","token_type":"bearer"}
 ```
 
-**✅ Résultat attendu** (mauvais mot de passe) : `401` avec `{"detail":"Nom d'utilisateur ou mot de passe incorrect"}`.
+**Résultat attendu** (mauvais mot de passe) : `401` avec `{"detail":"Nom d'utilisateur ou mot de passe incorrect"}`.
 
 ## 7. Protéger une route
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/users/me")
@@ -196,7 +196,7 @@ def me(current: Annotated[User, Depends(get_current_user)]):
     return {"username": current.username}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /users/me (sans token)                     -> 401
@@ -241,7 +241,7 @@ def read_items(
     return {"ok": True}
 ```
 
-**✅ Résultat attendu** : un token sans le scope `items:read` → `403` ; avec le scope → `200`.
+**Résultat attendu** : un token sans le scope `items:read` → `403` ; avec le scope → `200`.
 
 ## 9. Bonnes pratiques
 
@@ -250,6 +250,16 @@ def read_items(
 - `SECRET_KEY` en variable d'environnement, jamais commitée.
 - Durée de vie des tokens courte, avec rafraîchissement si besoin.
 - Utiliser `OAuth2PasswordBearer` + scopes pour la doc interactive.
+
+## Vérifier dans Swagger
+
+1. Exécuter `POST /token` avec `username=alice` et `password=wonderland`.
+2. Copier `access_token`.
+3. Cliquer sur **Authorize** et coller le token.
+4. Exécuter `GET /users/me` : `200`, `{"username":"alice"}`.
+
+Sans token, `GET /users/me` renvoie `401`. Un mot de passe incorrect renvoie
+également `401`.
 
 ## Points clés
 
@@ -261,4 +271,4 @@ def read_items(
 
 ---
 
-⬅️ Précédent : [Dépendances](11-dependances.md) | ➡️ Suivant : [Middleware et CORS](13-middleware-et-cors.md)
+Précédent : [Dépendances](11-dependances.md) | Suivant : [Middleware et CORS](13-middleware-et-cors.md)

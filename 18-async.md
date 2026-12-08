@@ -1,6 +1,6 @@
 # Chapitre 18 — Async / await et concurrence
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -9,7 +9,7 @@ todo_app/
     └── database.py      ← [MODIFIÉ — optionnel] version async de la DB
 ```
 
-> 🧪 Comportement vérifié par `_checks/test_ch18.py`.
+> Comportement vérifié par `_checks/test_ch18.py`.
 
 ---
 
@@ -28,7 +28,7 @@ FastAPI tourne sur un serveur **ASGI** (Uvicorn). Il gère une **boucle d'évén
 
 Deux types de fonctions de route :
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 from fastapi import FastAPI
@@ -46,7 +46,7 @@ def sync_route():
     return {"type": "sync"}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /async  -> 200  {"type":"async"}
@@ -85,7 +85,7 @@ Deux solutions :
 
 Si vous êtes dans une fonction `async` et devez appeler du code bloquant ponctuel, déportez-le dans un thread :
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 from fastapi.concurrency import run_in_threadpool
@@ -101,7 +101,7 @@ async def threadpool():
     return {"result": result}
 ```
 
-**✅ Résultat attendu** : `GET /threadpool` → `{"result":"io done"}`.
+**Résultat attendu** : `GET /threadpool` → `{"result":"io done"}`.
 
 ## 4. Règle de choix
 
@@ -118,7 +118,7 @@ async def threadpool():
 
 Une dépendance peut être `async` :
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 import asyncio
@@ -138,7 +138,7 @@ async def with_dep(value: str = Depends(dep)):
     return {"value": value}
 ```
 
-**✅ Résultat attendu** : `GET /dep` → `{"value":"dep"}`.
+**Résultat attendu** : `GET /dep` → `{"value":"dep"}`.
 
 FastAPI gère les dépendances sync et async de façon transparente.
 
@@ -157,13 +157,13 @@ async def proxy():
     return {"status": r.status_code}
 ```
 
-**✅ Résultat attendu** : `GET /proxy` → `{"status":200}` (si le réseau répond).
+**Résultat attendu** : `GET /proxy` → `{"status":200}` (si le réseau répond).
 
 ## 7. Base de données asynchrone — `database.py` (optionnel)
 
 SQLAlchemy async + driver async (ex. `aiosqlite` pour SQLite, `asyncpg` pour PostgreSQL) :
 
-**📄 `todo_app/app/database.py`** (version async)
+**Fichier : `todo_app/app/database.py`** (version async)
 
 ```python
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -177,7 +177,7 @@ async def get_db():
         yield session
 ```
 
-**📄 `todo_app/app/routers/items.py`**
+**Fichier : `todo_app/app/routers/items.py`**
 
 ```python
 from sqlalchemy import select
@@ -189,13 +189,13 @@ async def lister(db=Depends(get_db)):
     return result.scalars().all()
 ```
 
-**✅ Résultat attendu** : liste des items, sans bloquer l'event loop.
+**Résultat attendu** : liste des items, sans bloquer l'event loop.
 
 ## 8. Tester des routes async
 
 `TestClient` exécute aussi bien les routes sync qu'async ; aucun changement :
 
-**📄 `todo_app/tests/test_async.py`**
+**Fichier : `todo_app/tests/test_async.py`**
 
 ```python
 from fastapi.testclient import TestClient
@@ -207,7 +207,16 @@ assert client.get("/async").json() == {"type": "async"}
 assert client.get("/threadpool").json() == {"result": "io done"}
 ```
 
-**✅ Résultat attendu** : les deux assertions passent.
+**Résultat attendu** : les deux assertions passent.
+
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /async` : `{"type":"async"}` ;
+- `GET /sync` : `{"type":"sync"}` ;
+- `GET /dep` : `{"value":"dep"}` ;
+- `GET /threadpool` : `{"result":"io done"}`.
 
 ## Points clés
 
@@ -219,4 +228,4 @@ assert client.get("/threadpool").json() == {"result": "io done"}
 
 ---
 
-⬅️ Précédent : [Tests](17-tests.md) | ➡️ Suivant : [Déploiement](19-deploiement.md)
+Précédent : [Tests](17-tests.md) | Suivant : [Déploiement](19-deploiement.md)

@@ -1,6 +1,6 @@
 # Chapitre 05 — Corps de requête
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -40,7 +40,7 @@ Content-Type: application/json
 
 On décrit le corps avec une classe héritant de `BaseModel` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from pydantic import BaseModel
@@ -62,7 +62,7 @@ def creer_item(item: Item):
 - `description`, `taxe` sont **optionnels**.
 - FastAPI lit le JSON, le valide, instancie `Item` et le passe à la fonction.
 
-**✅ Résultat attendu** avec le JSON ci-dessus :
+**Résultat attendu** avec le JSON ci-dessus :
 
 ```json
 {"nom":"Clavier","description":"Mécanique","prix":49.9,"taxe":5.0}
@@ -72,7 +72,7 @@ def creer_item(item: Item):
 
 Si le corps est invalide (champ manquant, mauvais type), FastAPI renvoie une **erreur 422** détaillée :
 
-**✅ Résultat attendu** pour `POST /items/` avec `{"description":"x","prix":1.0}` (champ `nom` manquant) :
+**Résultat attendu** pour `POST /items/` avec `{"description":"x","prix":1.0}` (champ `nom` manquant) :
 
 ```json
 {
@@ -93,7 +93,7 @@ Aucun code de validation à écrire manuellement.
 
 La fonction reçoit une instance de `Item`. On peut la manipuler puis retourner un objet enrichi :
 
-**📄 `todo_app/main.py`** (remplacer la fonction précédente)
+**Fichier : `todo_app/main.py`** (remplacer la fonction précédente)
 
 ```python
 @app.post("/items/")
@@ -104,7 +104,7 @@ def creer_item(item: Item):
     return item_dict
 ```
 
-**✅ Résultat attendu** :
+**Résultat attendu** :
 
 ```json
 {"nom":"Clavier","description":"Mécanique","prix":49.9,"taxe":5.0,"prix_avec_taxe":54.9}
@@ -117,7 +117,7 @@ def creer_item(item: Item):
 
 FastAPI distingue automatiquement chaque partie **selon le type** :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.put("/items/{item_id}")
@@ -128,7 +128,7 @@ def maj_item(item_id: int, item: Item, q: str | None = None):
     return resultat
 ```
 
-**✅ Résultat attendu** : `PUT /items/7?q=ok` avec `{"nom":"Souris","prix":19.0}` →
+**Résultat attendu** : `PUT /items/7?q=ok` avec `{"nom":"Souris","prix":19.0}` →
 
 ```json
 {"item_id":7,"nom":"Souris","description":null,"prix":19.0,"taxe":null,"q":"ok"}
@@ -150,7 +150,7 @@ La règle :
 
 On peut aussi envoyer un corps simple avec `Body` :
 
-**📄 `todo_app/main.py`** (penser à `from fastapi import Body`)
+**Fichier : `todo_app/main.py`** (penser à `from fastapi import Body`)
 
 ```python
 from fastapi import Body
@@ -161,7 +161,7 @@ def echelle(importance: int = Body(..., embed=True)):
     return {"importance": importance}
 ```
 
-**✅ Résultat attendu** avec `{"importance":3}` → `{"importance":3}`.
+**Résultat attendu** avec `{"importance":3}` → `{"importance":3}`.
 
 Le client envoie `{"importance": 3}`. `Body(...)` indique que c'est un corps (et `...` qu'il est requis) ; `embed=True` demande à FastAPI d'envelopper la valeur dans un objet sous la clé `importance`.
 
@@ -169,7 +169,7 @@ Le client envoie `{"importance": 3}`. `Body(...)` indique que c'est un corps (et
 
 ## 7. Exemple complet du projet fil rouge
 
-**📄 `todo_app/main.py`** (ajout : notre première ressource « Tâche »)
+**Fichier : `todo_app/main.py`** (ajout : notre première ressource « Tâche »)
 
 ```python
 class Tache(BaseModel):
@@ -192,7 +192,7 @@ def lister_taches():
     return taches
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 POST /taches/  {"titre":"Apprendre FastAPI"}
@@ -201,6 +201,16 @@ POST /taches/  {"titre":"Apprendre FastAPI"}
 GET /taches/
   -> 200  [{"titre":"Apprendre FastAPI","description":null,"faite":false}]
 ```
+
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `POST /items/` avec `{"nom":"Clavier","description":"Mécanique","prix":49.9,"taxe":5.0}` : `200`, prix avec taxe `54.9` ;
+- `POST /items/` sans `nom` : `422` ;
+- `PUT /items/7?q=ok` avec `{"nom":"Souris","prix":19.0}` : `200` ;
+- `POST /echelle` avec `{"importance":3}` : `{"importance":3}` ;
+- `POST /taches/` avec `{"titre":"Apprendre FastAPI"}` : `201`.
 
 ## Points clés
 
@@ -212,4 +222,4 @@ GET /taches/
 
 ---
 
-⬅️ Précédent : [Paramètres de requête](04-parametres-de-requete.md) | ➡️ Suivant : [Validations avancées](06-validations-avancees.md)
+Précédent : [Paramètres de requête](04-parametres-de-requete.md) | Suivant : [Validations avancées](06-validations-avancees.md)

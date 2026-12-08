@@ -1,6 +1,6 @@
 # Chapitre 03 — Paramètres de chemin
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -24,7 +24,7 @@ Tous les codes vont dans **`todo_app/main.py`** (à ajouter à la suite du code 
 
 Un **paramètre de chemin** fait partie de l'URL. On le déclare entre accolades dans la route et comme argument de la fonction :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/items/{item_id}")
@@ -33,7 +33,7 @@ def lire_item(item_id):
 ```
 
 Appel : `GET /items/42`.
-**✅ Résultat attendu** → `{"item_id":"42"}` (une **chaîne**, car aucun type n'est annoté).
+**Résultat attendu** → `{"item_id":"42"}` (une **chaîne**, car aucun type n'est annoté).
 
 > Attention : sans type annoté, `item_id` est une **chaîne**.
 
@@ -41,7 +41,7 @@ Appel : `GET /items/42`.
 
 Le grand avantage de FastAPI : les **annotations de type** servent à la validation.
 
-**📄 `todo_app/main.py`** (on ajoute le type `int`)
+**Fichier : `todo_app/main.py`** (on ajoute le type `int`)
 
 ```python
 @app.get("/items/{item_id}")
@@ -49,7 +49,7 @@ def lire_item(item_id: int):
     return {"item_id": item_id}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/42   -> 200  {"item_id":42}          (un entier)
@@ -93,7 +93,7 @@ def actif(actif: bool): ...
 
 Les routes sont évaluées **dans l'ordre de déclaration**. Une route dynamique peut « avaler » une route fixe déclarée après elle.
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/users/me")
@@ -106,7 +106,7 @@ def lire_user(user_id: str):
     return {"user_id": user_id}
 ```
 
-**✅ Résultat attendu** : `GET /users/me` → `{"user":"moi"}` car `/users/me` est déclarée **avant** `/users/{user_id}`.
+**Résultat attendu** : `GET /users/me` → `{"user":"moi"}` car `/users/me` est déclarée **avant** `/users/{user_id}`.
 
 Si on inverse l'ordre, `/users/me` serait capturé par `{user_id}` (qui vaudrait `"me"`). **Règle : déclarez les routes fixes avant les routes dynamiques.**
 
@@ -114,7 +114,7 @@ Si on inverse l'ordre, `/users/me` serait capturé par `{user_id}` (qui vaudrait
 
 Pour restreindre un paramètre à un ensemble de valeurs :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from enum import Enum
@@ -133,7 +133,7 @@ def lire_modele(nom_modele: ModeleNom):
     return {"nom_modele": nom_modele}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /modeles/alexnet  -> 200  {"nom_modele":"alexnet","message":"Bon choix !"}
@@ -147,7 +147,7 @@ La documentation affiche une **liste déroulante** avec les valeurs possibles. O
 
 Par défaut, un paramètre ne capture pas les `/`. Pour capturer un chemin complet :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/fichiers/{chemin:path}")
@@ -155,7 +155,17 @@ def lire_fichier(chemin: str):
     return {"chemin": chemin}
 ```
 
-**✅ Résultat attendu** : `GET /fichiers/a/b/c.txt` → `{"chemin":"a/b/c.txt"}`.
+**Résultat attendu** : `GET /fichiers/a/b/c.txt` → `{"chemin":"a/b/c.txt"}`.
+
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /items/42` : `200`, `{"item_id":42}` ;
+- `GET /items/foo` : `422` ;
+- `GET /users/me` : `{"user":"moi"}` ;
+- `GET /modeles/alexnet` : message de bon choix ;
+- `GET /fichiers/a/b/c.txt` : `{"chemin":"a/b/c.txt"}`.
 
 ## Points clés
 
@@ -167,4 +177,4 @@ def lire_fichier(chemin: str):
 
 ---
 
-⬅️ Précédent : [Premiers pas](02-premiers-pas.md) | ➡️ Suivant : [Paramètres de requête](04-parametres-de-requete.md)
+Précédent : [Premiers pas](02-premiers-pas.md) | Suivant : [Paramètres de requête](04-parametres-de-requete.md)

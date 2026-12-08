@@ -1,6 +1,6 @@
 # Chapitre 15 — Structure d'une grande application
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 On **restructure** le projet en package `app/`. Après ce chapitre :
 
@@ -17,7 +17,7 @@ todo_app/
 
 Les fichiers `database.py`, `models.py`, `schemas.py` du chapitre 14 migrent dans `app/` (mêmes contenus, imports relatifs).
 
-> 🧪 Architecture vérifiée par `_checks/test_ch15.py` (dossier miroir `_checks/struct_app/`).
+> Architecture vérifiée par `_checks/test_ch15.py` (dossier miroir `_checks/struct_app/`).
 
 ---
 
@@ -37,7 +37,7 @@ Dans un projet réel, tout mettre dans `main.py` devient vite ingérable. On dé
 
 Un routeur fonctionne comme une mini-application :
 
-**📄 `todo_app/app/routers/items.py`** (nouveau)
+**Fichier : `todo_app/app/routers/items.py`** (nouveau)
 
 ```python
 from fastapi import APIRouter
@@ -60,7 +60,7 @@ def get_item(item_id: int):
 
 ## 3. Un second routeur
 
-**📄 `todo_app/app/routers/users.py`** (nouveau)
+**Fichier : `todo_app/app/routers/users.py`** (nouveau)
 
 ```python
 from fastapi import APIRouter
@@ -75,7 +75,7 @@ def list_users():
 
 ## 4. Assembler l'application
 
-**📄 `todo_app/app/main.py`** (nouveau)
+**Fichier : `todo_app/app/main.py`** (nouveau)
 
 ```python
 from fastapi import FastAPI
@@ -95,7 +95,7 @@ Lancement (depuis `todo_app/`) :
 uvicorn app.main:app --reload
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/    -> 200  [{"nom":"A"}]
@@ -125,7 +125,7 @@ app/
 
 `include_router` accepte de nombreuses options :
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 app.include_router(
@@ -139,13 +139,13 @@ app.include_router(
 
 Combinaison des préfixes : `prefix` du routeur + `prefix` de `include_router`. Ici `/api/v1/items/...`.
 
-**✅ Résultat attendu** : `GET /api/v1/items/5` → `{"item_id":5}`.
+**Résultat attendu** : `GET /api/v1/items/5` → `{"item_id":5}`.
 
 ## 7. Séparer les dépendances
 
 On peut définir une dépendance commune (auth, DB) et l'appliquer à un routeur entier :
 
-**📄 `todo_app/app/routers/items.py`**
+**Fichier : `todo_app/app/routers/items.py`**
 
 ```python
 from fastapi import APIRouter, Depends
@@ -158,7 +158,7 @@ router = APIRouter(
 )
 ```
 
-**✅ Résultat attendu** : toute route de ce routeur exige un utilisateur authentifié (sinon `401`).
+**Résultat attendu** : toute route de ce routeur exige un utilisateur authentifié (sinon `401`).
 
 ## 8. Points d'entrée multiples
 
@@ -175,6 +175,16 @@ uvicorn app.main:app --reload
 - **Dépendances partagées** centralisées.
 - **Config** via `pydantic-settings` (variables d'environnement).
 
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /items/` : `[{"nom":"A"}]` ;
+- `GET /items/5` : `{"item_id":5}` ;
+- `GET /users/` : `[{"username":"alice"}]`.
+
+Les groupes de tags `items` et `users` doivent apparaître dans la documentation.
+
 ## Points clés
 
 - `APIRouter` regroupe des routes par domaine.
@@ -185,4 +195,4 @@ uvicorn app.main:app --reload
 
 ---
 
-⬅️ Précédent : [Bases de données SQL](14-bases-de-donnees-sql.md) | ➡️ Suivant : [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md)
+Précédent : [Bases de données SQL](14-bases-de-donnees-sql.md) | Suivant : [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md)

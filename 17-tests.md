@@ -1,6 +1,6 @@
 # Chapitre 17 — Tests
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 On ajoute un dossier de tests :
 
@@ -13,7 +13,7 @@ todo_app/
     └── test_api.py       ← [NOUVEAU] tests de l'API
 ```
 
-> 🧪 Ce chapitre est lui-même vérifié par `_checks/test_ch17.py` (pattern `dependency_overrides`, `TestClient`).
+> Ce chapitre est lui-même vérifié par `_checks/test_ch17.py` (pattern `dependency_overrides`, `TestClient`).
 
 Dépendances (souvent déjà présentes) :
 
@@ -33,7 +33,7 @@ pip install pytest httpx
 
 ## 1. Un premier test
 
-**📄 `todo_app/tests/test_api.py`** (nouveau)
+**Fichier : `todo_app/tests/test_api.py`** (nouveau)
 
 ```python
 from fastapi.testclient import TestClient
@@ -48,7 +48,7 @@ def test_root():
     assert response.status_code == 200
 ```
 
-**✅ Résultat attendu** (depuis `todo_app/`) :
+**Résultat attendu** (depuis `todo_app/`) :
 
 ```bash
 pytest -q
@@ -60,7 +60,7 @@ pytest -q
 
 ## 2. Tester POST / validation
 
-**📄 `todo_app/tests/test_api.py`**
+**Fichier : `todo_app/tests/test_api.py`**
 
 ```python
 def test_create_item():
@@ -77,11 +77,11 @@ def test_create_item_invalid():
     assert response.status_code == 422
 ```
 
-**✅ Résultat attendu** : `2 passed`.
+**Résultat attendu** : `2 passed`.
 
 ## 3. Tester l'authentification
 
-**📄 `todo_app/tests/test_api.py`**
+**Fichier : `todo_app/tests/test_api.py`**
 
 ```python
 def test_protected_without_token():
@@ -95,13 +95,13 @@ def test_login_and_me():
     assert r.json() == {"username": "alice"}
 ```
 
-**✅ Résultat attendu** : les deux tests passent.
+**Résultat attendu** : les deux tests passent.
 
 ## 4. `dependency_overrides` : isoler les dépendances
 
 On remplace une dépendance réelle (ex. session DB, service externe) par une version de test :
 
-**📄 `todo_app/tests/test_api.py`**
+**Fichier : `todo_app/tests/test_api.py`**
 
 ```python
 from fastapi import Depends, FastAPI
@@ -133,7 +133,7 @@ def test_override():
         app.dependency_overrides.clear()
 ```
 
-**✅ Résultat attendu** : `test_override` passe ; après `clear()`, la dépendance réelle est rétablie.
+**Résultat attendu** : `test_override` passe ; après `clear()`, la dépendance réelle est rétablie.
 
 C'est la technique recommandée pour injecter une **base de données de test** à la place de la base réelle.
 
@@ -141,7 +141,7 @@ C'est la technique recommandée pour injecter une **base de données de test** �
 
 Utilisez une base séparée (SQLite en mémoire) et surchargez `get_db` :
 
-**📄 `todo_app/tests/conftest.py`**
+**Fichier : `todo_app/tests/conftest.py`**
 
 ```python
 from sqlalchemy import create_engine
@@ -173,11 +173,11 @@ def override_get_db():
 app.dependency_overrides[get_db] = override_get_db
 ```
 
-**✅ Résultat attendu** : les tests utilisent la DB en mémoire, la base réelle n'est jamais touchée.
+**Résultat attendu** : les tests utilisent la DB en mémoire, la base réelle n'est jamais touchée.
 
 ## 6. Structures et fixtures pytest
 
-**📄 `todo_app/tests/conftest.py`** (fixture client)
+**Fichier : `todo_app/tests/conftest.py`** (fixture client)
 
 ```python
 import pytest
@@ -192,14 +192,14 @@ def client():
         yield c
 ```
 
-**📄 `todo_app/tests/test_api.py`**
+**Fichier : `todo_app/tests/test_api.py`**
 
 ```python
 def test_root(client):
     assert client.get("/").status_code == 200
 ```
 
-**✅ Résultat attendu** : `test_root` passe et reçoit le client via la fixture.
+**Résultat attendu** : `test_root` passe et reçoit le client via la fixture.
 
 - `conftest.py` centralise fixtures et configuration.
 - La fixture `with TestClient(app)` déclenche le `lifespan`.
@@ -212,6 +212,15 @@ def test_root(client):
 - Vérifier le **schéma OpenAPI** si l'API est publique.
 - Garder les tests rapides et indépendants.
 
+## Vérifier dans Swagger
+
+`GET /env` renvoie `{"env":"prod"}` dans Swagger, car la vraie dépendance est
+utilisée.
+
+Les tests, eux, remplacent la dépendance par `override_settings` et obtiennent
+`{"env":"test"}`. Swagger ne montre donc pas les substitutions réservées aux
+tests.
+
 ## Points clés
 
 - `TestClient` permet de tester sans serveur HTTP réel.
@@ -222,4 +231,4 @@ def test_root(client):
 
 ---
 
-⬅️ Précédent : [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md) | ➡️ Suivant : [Async / await](18-async.md)
+Précédent : [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md) | Suivant : [Async / await](18-async.md)

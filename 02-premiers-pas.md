@@ -1,6 +1,6 @@
 # Chapitre 02 — Premiers pas
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 On crée le projet. À la fin de ce chapitre :
 
@@ -33,7 +33,7 @@ Puis créez le fichier `main.py` (section suivante).
 
 ## 2. La plus petite application
 
-**📄 `todo_app/main.py`** (nouveau)
+**Fichier : `todo_app/main.py`** (nouveau)
 
 ```python
 from fastapi import FastAPI
@@ -82,7 +82,7 @@ uvicorn main:app --reload
 - `app` = nom de l'objet FastAPI dans ce module.
 - `--reload` = relance le serveur à chaque modification (développement uniquement).
 
-**✅ Résultat attendu (démarrage)**
+**Résultat attendu (démarrage)**
 
 ```text
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
@@ -96,7 +96,7 @@ INFO:     Application startup complete.
 curl http://127.0.0.1:8000/
 ```
 
-**✅ Résultat attendu**
+**Résultat attendu**
 
 ```json
 {"message":"Bonjour le monde"}
@@ -111,7 +111,7 @@ FastAPI génère automatiquement deux interfaces :
 - **Swagger UI** : <http://127.0.0.1:8000/docs>
 - **ReDoc** : <http://127.0.0.1:8000/redoc>
 
-**✅ Résultat attendu** : la page `/docs` liste la route `GET /`, permet de l'exécuter et affiche le schéma.
+**Résultat attendu** : la page `/docs` liste la route `GET /`, permet de l'exécuter et affiche le schéma.
 
 Le schéma OpenAPI brut est disponible sur <http://127.0.0.1:8000/openapi.json>.
 
@@ -131,7 +131,7 @@ Le décorateur détermine la méthode HTTP. FastAPI fournit un décorateur par m
 
 Tout objet retourné (dict, list, modèle Pydantic, type simple) est sérialisé en JSON :
 
-**📄 `todo_app/main.py`** (ajout à la suite)
+**Fichier : `todo_app/main.py`** (ajout à la suite)
 
 ```python
 @app.get("/liste")
@@ -144,7 +144,7 @@ def lire_nombre():
     return 42
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /liste    -> 200  ["a","b","c"]
@@ -157,6 +157,17 @@ Une chaîne simple serait renvoyée telle quelle (type `text/plain`). Les `dict`
 
 Il est d'usage d'appeler l'instance `app`. Pour un projet plus gros, on organise le code dans plusieurs modules (chapitre 15), mais le point d'entrée utilisé par Uvicorn reste `<module>:app`.
 
+## Vérifier dans Swagger
+
+Ouvrir <http://127.0.0.1:8000/docs>, puis exécuter :
+
+- `GET /` : `{"message":"Bonjour le monde"}` ;
+- `GET /liste` : `["a","b","c"]` ;
+- `GET /nombre` : `42`.
+
+La page `/docs` doit lister ces routes. Le schéma brut est visible dans
+`/openapi.json`.
+
 ## Points clés
 
 - `app = FastAPI()` crée l'application.
@@ -166,4 +177,4 @@ Il est d'usage d'appeler l'instance `app`. Pour un projet plus gros, on organise
 
 ---
 
-⬅️ Précédent : [Introduction](01-introduction.md) | ➡️ Suivant : [Paramètres de chemin](03-parametres-de-chemin.md)
+Précédent : [Introduction](01-introduction.md) | Suivant : [Paramètres de chemin](03-parametres-de-chemin.md)

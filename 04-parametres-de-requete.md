@@ -1,6 +1,6 @@
 # Chapitre 04 — Paramètres de requête
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -30,7 +30,7 @@ GET /items/?skip=0&limit=10
 
 Ils ne sont **pas** dans le chemin de la route. On les déclare simplement comme arguments de la fonction **qui ne figurent pas dans le chemin** :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 faux_items = [{"nom": "Item1"}, {"nom": "Item2"}, {"nom": "Item3"}]
@@ -41,7 +41,7 @@ def lire_items(skip: int = 0, limit: int = 10):
     return faux_items[skip : skip + limit]
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/                  -> 200  [{"nom":"Item1"},{"nom":"Item2"},{"nom":"Item3"}]
@@ -56,7 +56,7 @@ GET /items/?skip=0&limit=2   -> 200  [{"nom":"Item1"},{"nom":"Item2"}]
 
 En Python, pour rendre un paramètre optionnel, on lui donne une valeur par défaut. On utilise souvent `None` :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/items/{item_id}")
@@ -66,7 +66,7 @@ def lire_item(item_id: int, q: str | None = None):
     return {"item_id": item_id}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /items/3              -> 200  {"item_id":3}
@@ -100,7 +100,7 @@ FastAPI sait si un paramètre est requis ou optionnel selon qu'il a une valeur p
 
 FastAPI convertit les chaînes en booléens de façon standard :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/flags")
@@ -108,7 +108,7 @@ def flags(court: bool = False):
     return {"court": court}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /flags               -> 200  {"court":false}
@@ -124,7 +124,7 @@ Les valeurs `0`, `false`, `off`, `no`, `n` deviennent `false`.
 
 Pour recevoir plusieurs valeurs pour un même nom, on utilise une annotation `list` **avec `Query`** :
 
-**📄 `todo_app/main.py`** (pensez à importer `Query`)
+**Fichier : `todo_app/main.py`** (pensez à importer `Query`)
 
 ```python
 from fastapi import Query
@@ -135,7 +135,7 @@ def lire_elements(q: list[str] | None = Query(default=None)):
     return {"q": q}
 ```
 
-**✅ Résultat attendu** : `GET /elements/?q=a&q=b&q=c` → `{"q":["a","b","c"]}`.
+**Résultat attendu** : `GET /elements/?q=a&q=b&q=c` → `{"q":["a","b","c"]}`.
 
 > Important : pour les listes de paramètres de requête, déclarez explicitement `Query(default=...)`. Un simple `= None` ou `= []` sans `Query` ne déclenche pas la lecture des valeurs répétées (comportement constaté sur FastAPI 0.165).
 
@@ -146,7 +146,7 @@ def lire_elements(q: list[str] | None = Query(default=None)):
 | Chemin | Dans l'URL | `/items/42` | Indiqué par `{item_id}` dans la route |
 | Requête | Après `?` | `/items?q=texte` | Argument **absent** du chemin |
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/users/{user_id}/items/{item_id}")
@@ -156,7 +156,7 @@ def lire(user_id: int, item_id: str, q: str | None = None, court: bool = False):
     ...
 ```
 
-**✅ Résultat attendu** : `GET /users/1/items/x?q=hi&court=on` → `{"user_id":1,"item_id":"x","q":"hi","court":true}`.
+**Résultat attendu** : `GET /users/1/items/x?q=hi&court=on` → `{"user_id":1,"item_id":"x","q":"hi","court":true}`.
 
 ## 7. Valeurs par défaut avec `Query`
 
@@ -168,7 +168,16 @@ def recherche(q: str | None = Query(default=None, max_length=50)):
     ...
 ```
 
-**✅ Résultat attendu** : `GET /recherche/?q=` + 51 caractères → `422`.
+**Résultat attendu** : `GET /recherche/?q=` + 51 caractères → `422`.
+
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /items/?skip=0&limit=2` : deux premiers éléments ;
+- `GET /flags?court=true` : `{"court":true}` ;
+- `GET /elements/?q=a&q=b&q=c` : `{"q":["a","b","c"]}` ;
+- `GET /recherche/?q=` suivi de 51 caractères : `422`.
 
 ## Points clés
 
@@ -180,4 +189,4 @@ def recherche(q: str | None = Query(default=None, max_length=50)):
 
 ---
 
-⬅️ Précédent : [Paramètres de chemin](03-parametres-de-chemin.md) | ➡️ Suivant : [Corps de requête](05-corps-de-requete.md)
+Précédent : [Paramètres de chemin](03-parametres-de-chemin.md) | Suivant : [Corps de requête](05-corps-de-requete.md)

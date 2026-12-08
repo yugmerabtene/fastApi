@@ -1,6 +1,6 @@
 # Chapitre 11 — Dépendances (injection)
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -9,7 +9,7 @@ todo_app/
 
 Tous les codes vont dans **`todo_app/main.py`**.
 
-> 💡 Conseil d'architecture : les dépendances partagées (auth, DB) iront dans `app/dependencies.py` au chapitre 15.
+> Conseil d'architecture : les dépendances partagées (auth, DB) iront dans `app/dependencies.py` au chapitre 15.
 
 ---
 
@@ -26,7 +26,7 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 Une **dépendance** est une fonction (ou classe) dont votre *route* dépend. FastAPI l'exécute automatiquement et passe le résultat à votre fonction. C'est le mécanisme d'**injection de dépendances** (DI).
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 from typing import Annotated
@@ -47,7 +47,7 @@ def secure(token: Annotated[str, Depends(verif_token)]):
     return {"token": token}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /secure/                          -> 400  {"detail":"X-Token invalide"}
@@ -63,7 +63,7 @@ GET /secure/ (x-token: secret)        -> 200  {"token":"secret"}
 
 On extrait une logique commune (pagination, filtres, auth...) dans une dépendance :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 def get_query(q: str | None = None):
@@ -75,7 +75,7 @@ def sub(q: Annotated[str, Depends(get_query)]):
     return {"q": q}
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /sub/          -> 200  {"q":"defaut"}
@@ -86,7 +86,7 @@ GET /sub/?q=abc    -> 200  {"q":"abc"}
 
 Une dépendance peut dépendre d'une autre :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 def handler(q: Annotated[str, Depends(get_query)]):
@@ -98,13 +98,13 @@ def sub2(q: Annotated[str, Depends(handler)]):
     return {"q": q}
 ```
 
-**✅ Résultat attendu** : `GET /sub2/?q=abc` → `{"q":"abc"}`. FastAPI résout la chaîne `sub2` → `handler` → `get_query`.
+**Résultat attendu** : `GET /sub2/?q=abc` → `{"q":"abc"}`. FastAPI résout la chaîne `sub2` → `handler` → `get_query`.
 
 ## 4. Classes comme dépendances
 
 Une classe peut servir de dépendance : son constructeur reçoit les paramètres.
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 class CommonParams:
@@ -118,7 +118,7 @@ def read_items(commons: Annotated[CommonParams, Depends()]):
     return {"skip": commons.skip, "limit": commons.limit}
 ```
 
-**✅ Résultat attendu** : `GET /items/?skip=5&limit=20` → `{"skip":5,"limit":20}`.
+**Résultat attendu** : `GET /items/?skip=5&limit=20` → `{"skip":5,"limit":20}`.
 
 - `Depends()` sans argument sur une classe → FastAPI instancie la classe en lisant ses paramètres.
 - Réutilisable sur de nombreuses routes.
@@ -127,7 +127,7 @@ def read_items(commons: Annotated[CommonParams, Depends()]):
 
 Idéal pour ouvrir une ressource (session DB, connexion) puis la fermer :
 
-**📄 `todo_app/main.py`**
+**Fichier : `todo_app/main.py`**
 
 ```python
 async def get_db():
@@ -143,7 +143,7 @@ def use_db(db: Annotated[dict, Depends(get_db)]):
     return {"open": db["open"]}
 ```
 
-**✅ Résultat attendu** : `GET /db/` → `{"open":true}` (le cleanup s'exécute après la réponse).
+**Résultat attendu** : `GET /db/` → `{"open":true}` (le cleanup s'exécute après la réponse).
 
 Le code après `yield` s'exécute **après** la réponse (même en cas d'erreur). C'est la façon idiomatique de gérer les sessions SQLAlchemy (chapitre 14).
 
@@ -171,7 +171,17 @@ def debug():
     return {"ok": True}
 ```
 
-**✅ Résultat attendu** : sans `x-token: secret` → `400` ; avec → `200 {"ok":true}`.
+**Résultat attendu** : sans `x-token: secret` → `400` ; avec → `200 {"ok":true}`.
+
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `GET /items/?skip=5&limit=20` : `{"skip":5,"limit":20}` ;
+- `GET /db/` : `{"open":true}` ;
+- `GET /secure/` avec l'en-tête `x-token: secret` : `200` ;
+- `GET /secure/` sans en-tête : `400` ;
+- `GET /sub/?q=abc` : `{"q":"abc"}`.
 
 ## Points clés
 
@@ -183,4 +193,4 @@ def debug():
 
 ---
 
-⬅️ Précédent : [Formulaires et fichiers](10-formulaires-et-fichiers.md) | ➡️ Suivant : [Sécurité](12-securite.md)
+Précédent : [Formulaires et fichiers](10-formulaires-et-fichiers.md) | Suivant : [Sécurité](12-securite.md)

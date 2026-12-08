@@ -1,6 +1,6 @@
 # Chapitre 01 — Introduction à FastAPI
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 À ce stade, **aucun fichier de projet** : on découvre FastAPI. Le projet `todo_app/` sera créé au chapitre 02.
 
@@ -49,7 +49,7 @@ FastAPI génère automatiquement un schéma **OpenAPI** et des définitions **JS
 
 ## 4. Un avant-goût exécutable
 
-**📄 `exemple_intro.py`** (fichier d'essai, hors projet)
+**Fichier : `exemple_intro.py`** (fichier d'essai, hors projet)
 
 ```python
 from fastapi import FastAPI
@@ -73,7 +73,7 @@ Lancer :
 uvicorn exemple_intro:app --reload
 ```
 
-**✅ Résultats attendus**
+**Résultats attendus**
 
 ```text
 GET /                       -> 200  {"message":"Bonjour le monde"}
@@ -113,6 +113,13 @@ pip install "fastapi[standard]"
 
 > Astuce : on installe la variante `[standard]` car elle embarque `uvicorn`, `httpx`, la CLI `fastapi` et d'autres outils pratiques pour le développement.
 
+## Vérifier dans Swagger
+
+Lancer l'application, ouvrir <http://127.0.0.1:8000/docs>, puis exécuter :
+
+- `GET /` : `{"message":"Bonjour le monde"}` ;
+- `GET /items/5?q=test` : `{"item_id":5,"q":"test"}`.
+
 ## Points clés
 
 - FastAPI = **Starlette** (web) + **Pydantic** (validation).
@@ -122,4 +129,4 @@ pip install "fastapi[standard]"
 
 ---
 
-➡️ Chapitre suivant : [Premiers pas](02-premiers-pas.md) — on crée le projet `todo_app/`.
+Chapitre suivant : [Premiers pas](02-premiers-pas.md) — on crée le projet `todo_app/`.

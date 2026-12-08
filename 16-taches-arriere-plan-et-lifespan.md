@@ -1,6 +1,6 @@
 # Chapitre 16 — Tâches de fond et lifespan
 
-## 📁 Projet fil rouge — où en est-on ?
+## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
@@ -10,7 +10,7 @@ todo_app/
 
 Les codes s'ajoutent dans **`todo_app/app/main.py`** (ou dans un module importé).
 
-> 🧪 Comportement vérifié par `_checks/test_ch16.py`.
+> Comportement vérifié par `_checks/test_ch16.py`.
 
 ---
 
@@ -26,7 +26,7 @@ Les codes s'ajoutent dans **`todo_app/app/main.py`** (ou dans un module importé
 
 Certaines opérations (envoi d'e-mail, notification, écriture dans un journal, traitement d'image) ne doivent pas bloquer la réponse. `BackgroundTasks` les exécute **après** que la réponse a été renvoyée.
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -45,7 +45,7 @@ def notify(email: str, background_tasks: BackgroundTasks):
     return {"message": "accepté"}
 ```
 
-**✅ Résultat attendu** : `POST /notify/bob@example.com` → `200 {"message":"accepté"}` **immédiatement** ; l'e-mail part ensuite (ici, `envoyer_email` s'exécute après la réponse).
+**Résultat attendu** : `POST /notify/bob@example.com` → `200 {"message":"accepté"}` **immédiatement** ; l'e-mail part ensuite (ici, `envoyer_email` s'exécute après la réponse).
 
 - `add_task(fonction, *args, **kwargs)` planifie l'appel.
 - La tâche tourne dans le même processus.
@@ -56,7 +56,7 @@ def notify(email: str, background_tasks: BackgroundTasks):
 
 `add_task` accepte des fonctions **sync** ou **async** :
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 async def envoyer_email_async(message: str):
@@ -83,7 +83,7 @@ Pour des tâches robustes (retries, planification, multi-workers), utilisez une 
 
 `lifespan` permet d'exécuter du code au démarrage (charger un modèle ML, ouvrir un pool de connexions) et à l'arrêt (fermer proprement).
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 from contextlib import asynccontextmanager
@@ -108,11 +108,11 @@ app = FastAPI(lifespan=lifespan)
 - Le code **avant** `yield` s'exécute au démarrage.
 - Le code **après** `yield` à l'arrêt.
 
-**✅ Résultat attendu** après démarrage : `GET /state` → `{"started":true,"stopped":false,...}` ; après arrêt, `stopped` passe à `true`.
+**Résultat attendu** après démarrage : `GET /state` → `{"started":true,"stopped":false,...}` ; après arrêt, `stopped` passe à `true`.
 
 ## 5. Exemple : ressources partagées
 
-**📄 `todo_app/app/main.py`**
+**Fichier : `todo_app/app/main.py`**
 
 ```python
 @asynccontextmanager
@@ -137,7 +137,7 @@ Avant `lifespan`, on utilisait `@app.on_event("startup")` et `@app.on_event("shu
 
 Avec `TestClient` en gestionnaire de contexte, `lifespan` est déclenché :
 
-**📄 `todo_app/tests/test_lifespan.py`**
+**Fichier : `todo_app/tests/test_lifespan.py`**
 
 ```python
 from fastapi.testclient import TestClient
@@ -151,7 +151,17 @@ with TestClient(app) as client:
 assert state["stopped"] is True
 ```
 
-**✅ Résultat attendu** : les deux assertions passent.
+**Résultat attendu** : les deux assertions passent.
+
+## Vérifier dans Swagger
+
+Tester dans `/docs` :
+
+- `POST /notify/bob@example.com` : `{"message":"accepté"}` ;
+- `GET /state` : les journaux contiennent l'envoi simulé.
+
+Le serveur doit avoir démarré normalement pour que les événements de `lifespan`
+aient eu lieu.
 
 ## Points clés
 
@@ -163,4 +173,4 @@ assert state["stopped"] is True
 
 ---
 
-⬅️ Précédent : [Structure d'application](15-structure-application.md) | ➡️ Suivant : [Tests](17-tests.md)
+Précédent : [Structure d'application](15-structure-application.md) | Suivant : [Tests](17-tests.md)
