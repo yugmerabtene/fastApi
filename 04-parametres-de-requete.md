@@ -143,7 +143,7 @@ def lire_elements(q: list[str] | None = Query(default=None)):
 
 | Type | Emplacement | Exemple | Déclaration |
 |------|-------------|---------|-------------|
-| Chemin | Dans l'URL | `/items/42` | Mentionné `{item_id}` dans la route |
+| Chemin | Dans l'URL | `/items/42` | Indiqué par `{item_id}` dans la route |
 | Requête | Après `?` | `/items?q=texte` | Argument **absent** du chemin |
 
 **📄 `todo_app/main.py`**
@@ -160,7 +160,7 @@ def lire(user_id: int, item_id: str, q: str | None = None, court: bool = False):
 
 ## 7. Valeurs par défaut avec `Query`
 
-Pour des validations et métadonnées plus poussées (longueur min/max, regex, description), on utilise `Query` (voir le chapitre suivant) :
+Pour des validations et des métadonnées plus poussées (longueur min/max, regex, description), on utilise `Query` (voir le chapitre suivant) :
 
 ```python
 @app.get("/recherche/")

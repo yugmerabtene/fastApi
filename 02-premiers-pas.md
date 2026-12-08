@@ -124,7 +124,7 @@ Le décorateur détermine la méthode HTTP. FastAPI fournit un décorateur par m
 @app.post("/items")       # Créer
 @app.put("/items/{id}")   # Remplacer
 @app.patch("/items/{id}") # Modifier partiellement
-@app.delete("/items/{id}")# Supprimer
+@app.delete("/items/{id}")  # Supprimer
 ```
 
 ## 7. Réponse automatique en JSON

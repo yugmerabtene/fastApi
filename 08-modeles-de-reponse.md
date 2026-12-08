@@ -35,7 +35,7 @@ class UserIn(BaseModel):
     email: str
 ```
 
-Si on renvoie directement l'utilisateur, le mot de passe fuite. On définit alors un modèle de **sortie** :
+Si on renvoie directement l'utilisateur, le mot de passe est exposé. On définit alors un modèle de **sortie** :
 
 ```python
 class UserOut(BaseModel):

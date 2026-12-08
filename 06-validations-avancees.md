@@ -66,8 +66,8 @@ def lire_items(
 
 | Contrainte | Sens (nombres) | Sens (chaînes) |
 |-----------|----------------|----------------|
-| `gt`, `ge` | > , ≥ | — |
-| `lt`, `le` | < , ≤ | — |
+| `gt`, `ge` | > et ≥ | — |
+| `lt`, `le` | < et ≤ | — |
 | `min_length` | — | longueur minimale |
 | `max_length` | — | longueur maximale |
 | `pattern` | — | expression régulière |

@@ -57,7 +57,7 @@ def get_db():
         db.close()
 ```
 
-- `check_same_thread=False` n'est nécessaire qu'avec SQLite (requêtes multi-threads).
+- `check_same_thread=False` n'est nécessaire qu'avec SQLite (requêtes exécutées sur plusieurs threads).
 - `get_db` ouvre une session par requête et la ferme ensuite (via `yield`).
 
 ## 2. Modèle ORM — `models.py`

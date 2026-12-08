@@ -203,7 +203,7 @@ def test_root(client):
 
 - `conftest.py` centralise fixtures et configuration.
 - La fixture `with TestClient(app)` déclenche le `lifespan`.
-- Isolez les tests : base remise à zéro, pas d'état partagé mutable.
+- Isolez les tests : base remise à zéro, pas d'état partagé modifiable.
 
 ## 7. Bonnes pratiques
 

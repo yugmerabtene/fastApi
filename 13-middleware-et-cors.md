@@ -21,7 +21,7 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 ## 1. Qu'est-ce qu'un middleware ?
 
-Un **middleware** est une fonction exécutée **pour chaque requête**, avant la route, et pour chaque réponse, après. On s'en sert pour : logs, mesure de temps, ajout d'en-têtes, authentification globale, compression, etc.
+Un **middleware** est une fonction exécutée **pour chaque requête**, avant la route, et pour chaque réponse, après. On s'en sert pour : les journaux (logs), la mesure du temps, l'ajout d'en-têtes, l'authentification globale, la compression, etc.
 
 **📄 `todo_app/main.py`**
 
@@ -112,7 +112,7 @@ Pour les requêtes non simples, le navigateur envoie d'abord une requête `OPTIO
 
 - Origine **autorisée** (`Origin: http://example.com`) → la réponse contient `access-control-allow-origin: http://example.com`.
 - Origine **non autorisée** (`Origin: http://evil.com`) → **aucun** en-tête `access-control-allow-origin` ; le navigateur bloque.
-- `allow_credentials=True` : **ne pas** combiner avec `allow_origins=["*"]` (le navigateur refuse `*` avec credentials). Listez explicitement les origines.
+- `allow_credentials=True` : **ne pas** combiner avec `allow_origins=["*"]` (le navigateur refuse `*` avec des identifiants, *credentials*). Listez explicitement les origines.
 
 **✅ Résultats attendus**
 
@@ -155,8 +155,8 @@ async def log_requests(request: Request, call_next):
 
 - Un middleware s'exécute pour **chaque** requête/réponse.
 - `@app.middleware("http")` ou `add_middleware(ClasseMiddleware)`.
-- `CORSMiddleware` gère les appels cross-origin et les pré-vols.
-- Avec credentials, listez les origines explicitement (pas `*`).
+- `CORSMiddleware` gère les appels entre origines (*cross-origin*) et les pré-vols.
+- Avec des identifiants (*credentials*), listez les origines explicitement (pas `*`).
 - Le CORS doit idéalement être ajouté **en dernier**.
 
 ---

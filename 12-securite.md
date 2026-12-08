@@ -57,7 +57,7 @@ ok = pwd_context.verify("wonderland", hashed)  # True
 
 ## 3. Le schéma OAuth2
 
-`OAuth2PasswordBearer` déclare la sécurité et sait extraire le token du header `Authorization: Bearer ...` :
+`OAuth2PasswordBearer` déclare la sécurité et sait extraire le token de l'en-tête `Authorization: Bearer ...` :
 
 **📄 `todo_app/security.py`** (ou `main.py`)
 
@@ -248,7 +248,7 @@ def read_items(
 - Toujours du **HTTPS** en production.
 - Hacher les mots de passe (bcrypt/argon2).
 - `SECRET_KEY` en variable d'environnement, jamais commitée.
-- Durée de vie de token courte + rafraîchissement si besoin.
+- Durée de vie des tokens courte, avec rafraîchissement si besoin.
 - Utiliser `OAuth2PasswordBearer` + scopes pour la doc interactive.
 
 ## Points clés

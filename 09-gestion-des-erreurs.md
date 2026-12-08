@@ -169,13 +169,13 @@ from fastapi.exception_handlers import (
 
 @app.exception_handler(StarletteHTTPException)
 async def custom_http_exception_handler(request, exc):
-    print(f"Erreur HTTP : {exc!r}")  # log
+    print(f"Erreur HTTP : {exc!r}")  # journal (log)
     return await http_exception_handler(request, exc)
 
 
 @app.exception_handler(RequestValidationError)
 async def custom_validation_exception_handler(request, exc):
-    print(f"Validation : {exc!r}")  # log
+    print(f"Validation : {exc!r}")  # journal (log)
     return await request_validation_exception_handler(request, exc)
 ```
 

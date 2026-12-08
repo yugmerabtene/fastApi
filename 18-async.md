@@ -24,7 +24,7 @@ todo_app/
 
 ## 1. FastAPI est asynchrone (ASGI)
 
-FastAPI tourne sur un serveur **ASGI** (Uvicorn). Il gère un **event loop** qui peut traiter plusieurs requêtes en parallèle, notamment quand elles attendent des entrées/sorties (réseau, disque, DB).
+FastAPI tourne sur un serveur **ASGI** (Uvicorn). Il gère une **boucle d'événements** (*event loop*) qui peut traiter plusieurs requêtes en parallèle, notamment quand elles attendent des entrées/sorties (réseau, disque, DB).
 
 Deux types de fonctions de route :
 
@@ -79,7 +79,7 @@ Deux solutions :
        time.sleep(2)      # exécuté dans un thread, ne bloque pas la boucle
        return {"ok": True}
    ```
-2. Ou `await` une version non bloquante (`asyncio.sleep`, client httpx async, DB async...).
+2. Ou utiliser `await` avec une version non bloquante (`asyncio.sleep`, client httpx async, DB async...).
 
 ## 3. Déporter du code bloquant : `run_in_threadpool`
 
@@ -109,10 +109,10 @@ async def threadpool():
 |-----------|---------|
 | Appels réseau/DB **async** disponibles | `async def` + `await` |
 | Bibliothèque **synchrone** (requests, vieux driver...) | `def` (threadpool) |
-| Code CPU intensif | `def` + processus séparé / worker (pas la boucle) |
+| Code gourmand en CPU (CPU-bound) | `def` + processus séparé / worker (pas la boucle) |
 | Petite logique pure | `def` ou `async def` (peu importe) |
 
-> Le code **CPU-bound** (calculs lourds) ne gagne rien avec `async` : utilisez des workers/processus.
+> Le code **CPU-bound** (calculs lourds) ne gagne rien à utiliser `async` : utilisez des workers/processus.
 
 ## 5. Dépendances asynchrones
 

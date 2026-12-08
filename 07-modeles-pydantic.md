@@ -55,7 +55,7 @@ Le JSON accepté :
 }
 ```
 
-**✅ Résultat attendu** : l'`image` est validée récursivement ; un `image` mal formé renvoie `422`.
+**✅ Résultat attendu** : l'`image` est validée récursivement ; une `image` mal formée renvoie `422`.
 
 ## 2. Listes et ensembles de modèles
 
@@ -143,7 +143,7 @@ class Evenement(BaseModel):
 - `datetime` : lecture ISO 8601 (`2026-01-01T10:00:00`).
 - `set[str]` : dédoublonne les valeurs (utile pour les tags).
 
-**✅ Résultat attendu** pour `tags: ["a","b","a"]` → `["a","b"]` (ou ordre d'ensemble) dans la réponse.
+**✅ Résultat attendu** pour `tags: ["a","b","a"]` → `["a","b"]` dans la réponse (l'ordre peut varier, un `set` n'étant pas ordonné).
 
 ## 5. Insertion d'un modèle dans le corps
 

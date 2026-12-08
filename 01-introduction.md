@@ -31,7 +31,7 @@ FastAPI est de l'architecture **ASGI** (Asynchronous Server Gateway Interface), 
 
 | Avantage | Explication |
 |----------|-------------|
-| **Rapide** | Très hautes performances, comparable à NodeJS et Go (grâce à Starlette/Uvicorn). |
+| **Rapide** | Très hautes performances, comparables à celles de Node.js et Go (grâce à Starlette/Uvicorn). |
 | **Rapide à développer** | Augmente fortement la productivité (moins de code, moins de bugs). |
 | **Moins de bugs** | Validation automatique des entrées et sorties par Pydantic. |
 | **Intuitif** | Excellente autocomplétion dans les éditeurs grâce aux types Python. |

@@ -157,7 +157,7 @@ Puis `curl http://127.0.0.1:8000/health` → `{"status":"ok"}`.
 En production, on place un **reverse proxy** devant Uvicorn :
 
 - **Nginx**, **Traefik**, **Caddy**, ou un load balancer cloud.
-- Il gère le **TLS/HTTPS**, la compression, le cache, le rate limiting.
+- Il gère le **TLS/HTTPS**, la compression, le cache, la limitation de débit (*rate limiting*).
 - Il transmet les requêtes à Uvicorn (souvent sur `127.0.0.1:8000`).
 
 Exemple de *location* Nginx :
@@ -206,9 +206,9 @@ Variables : `DATABASE_URL`, `SECRET_KEY`, `DEBUG`... (insensibles à la casse).
 - **HTTPS** obligatoire.
 - Secrets en variables d'environnement / gestionnaire de secrets.
 - **Health check** (`/health`) pour le load balancer.
-- **Logs** structurés (JSON) et supervision (metrics, traces).
+- **Logs** structurés (JSON) et supervision (métriques, traces).
 - Définir des **limites de ressources** (CPU/RAM) par conteneur.
-- Geler les dépendances (`requirements.txt` / `uv.lock`) pour des builds reproductibles.
+- Figer les dépendances (`requirements.txt` / `uv.lock`) pour des builds reproductibles.
 - Sauvegardes et migrations de base (Alembic).
 
 ## 8. Health check

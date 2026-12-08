@@ -33,7 +33,7 @@ def lire_item(item_id):
 ```
 
 Appel : `GET /items/42`.
-**✅ Résultat attendu** → `{"item_id":"42"}` (une **chaîne**, car pas de type).
+**✅ Résultat attendu** → `{"item_id":"42"}` (une **chaîne**, car aucun type n'est annoté).
 
 > Attention : sans type annoté, `item_id` est une **chaîne**.
 

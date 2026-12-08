@@ -24,7 +24,7 @@ Les codes s'ajoutent dans **`todo_app/app/main.py`** (ou dans un module importé
 
 ## 1. `BackgroundTasks`
 
-Certaines opérations (envoi d'e-mail, notification, écriture dans un log, traitement d'image) ne doivent pas bloquer la réponse. `BackgroundTasks` les exécute **après** que la réponse a été renvoyée.
+Certaines opérations (envoi d'e-mail, notification, écriture dans un journal, traitement d'image) ne doivent pas bloquer la réponse. `BackgroundTasks` les exécute **après** que la réponse a été renvoyée.
 
 **📄 `todo_app/app/main.py`**
 
@@ -41,7 +41,7 @@ def envoyer_email(message: str):
 
 @app.post("/notify/{email}")
 def notify(email: str, background_tasks: BackgroundTasks):
-    background_tasks.add_task(envoyer_email, f"email envoyé à {email}")
+    background_tasks.add_task(envoyer_email, f"e-mail envoyé à {email}")
     return {"message": "accepté"}
 ```
 
@@ -75,7 +75,7 @@ Une fonction sync est exécutée dans un threadpool ; une fonction async dans la
 
 - Elles vivent dans le **même processus** : si le serveur redémarre, elles sont perdues.
 - Elles ne sont **pas** distribuées sur plusieurs workers.
-- Pas de retry automatique.
+- Aucune nouvelle tentative (*retry*) automatique.
 
 Pour des tâches robustes (retries, planification, multi-workers), utilisez une **file de messages** : Celery, RQ, Dramatiq, ARQ, etc.
 
@@ -156,7 +156,7 @@ assert state["stopped"] is True
 ## Points clés
 
 - `BackgroundTasks.add_task(...)` exécute du code **après** la réponse.
-- Idéal pour e-mails, logs, notifications non bloquantes.
+- Idéal pour e-mails, journaux, notifications non bloquantes.
 - Pour des tâches fiables/multi-workers : Celery, RQ, ARQ...
 - `lifespan` gère démarrage (avant `yield`) et arrêt (après `yield`).
 - `@app.on_event` est déprécié au profit de `lifespan`.
