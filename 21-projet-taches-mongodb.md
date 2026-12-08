@@ -11,7 +11,7 @@ Assembler une API complète de gestion de tâches avec FastAPI et MongoDB :
 - vérifier chaque route dans Swagger ;
 - tester l'API sans serveur MongoDB grâce à `mongomock`.
 
-Le code complet se trouve dans le dossier
+Le code complet et commenté se trouve dans le dossier
 [`todo_app_mongo/`](todo_app_mongo/).
 
 ## 1. Différence avec la variante SQL

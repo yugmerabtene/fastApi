@@ -1,7 +1,8 @@
 # Projet — API de tâches avec MongoDB
 
 Application FastAPI complète pour gérer des tâches, avec persistance MongoDB.
-Elle accompagne les chapitres 20 et 21 du cours.
+Elle accompagne les chapitres 20 et 21 du cours. Le code source est commenté
+pour expliquer les choix de structure, les routes et les tests.
 
 ## Fonctionnalités
 
