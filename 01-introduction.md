@@ -23,7 +23,7 @@ Le code d'aperçu ci-dessous peut être testé dans un fichier isolé `exemple_i
 Il repose sur deux briques majeures :
 
 - **Starlette** : pour la partie web (routes, requêtes/réponses, WebSocket, middleware).
-- **Pydantic** : pour la validation des données et la sérialisation via les *type hints* Python.
+- **Pydantic** : pour la validation des données et la serialization via les *type hints* Python.
 
 FastAPI repose sur l'architecture **ASGI** (Asynchronous Server Gateway Interface), ce qui le rend compatible avec le code asynchrone (`async`/`await`) et lui confère d'excellentes performances.
 
@@ -87,8 +87,8 @@ GET /openapi.json           -> 200  (schéma OpenAPI)
 En quelques lignes :
 
 - une route `GET /` ;
-- une route `GET /items/{item_id}` avec un paramètre de chemin **typé en entier** (validation automatique) ;
-- un paramètre de requête optionnel `q` ;
+- une route `GET /items/{item_id}` avec un path parameter **typé en entier** (validation automatique) ;
+- un query parameter optionnel `q` ;
 - une documentation interactive disponible sur `/docs`.
 
 ## 5. FastAPI face aux autres frameworks

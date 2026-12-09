@@ -1,10 +1,10 @@
-# Chapitre 04 — Paramètres de requête
+# Chapitre 04 — Query parameters
 
 ## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
-└── main.py        ← [MODIFIÉ] on ajoute des paramètres de requête (?skip=&limit=)
+└── main.py        ← [MODIFIÉ] on ajoute des query parameters (?skip=&limit=)
 ```
 
 Tous les codes vont dans **`todo_app/main.py`**.
@@ -13,14 +13,14 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 ## Objectifs
 
-- Déclarer des paramètres de requête (query parameters).
+- Déclarer des query parameters.
 - Gérer les paramètres optionnels et les valeurs par défaut.
-- Distinguer paramètres de chemin et de requête.
+- Distinguer path parameters et query parameters.
 - Typer les booléens et les listes.
 
 ---
 
-## 1. Qu'est-ce qu'un paramètre de requête ?
+## 1. Qu'est-ce qu'un query parameter ?
 
 Ce sont les paramètres situés **après le `?`** dans l'URL :
 
@@ -28,7 +28,7 @@ Ce sont les paramètres situés **après le `?`** dans l'URL :
 GET /items/?skip=0&limit=10
 ```
 
-Ils ne sont **pas** dans le chemin de la route. On les déclare simplement comme arguments de la fonction **qui ne figurent pas dans le chemin** :
+Ils ne sont **pas** dans le path de la route. On les déclare simplement comme arguments de la fonction **qui ne figurent pas dans le path** :
 
 **Fichier : `todo_app/main.py`**
 
@@ -48,11 +48,11 @@ GET /items/                  -> 200  [{"nom":"Item1"},{"nom":"Item2"},{"nom":"It
 GET /items/?skip=0&limit=2   -> 200  [{"nom":"Item1"},{"nom":"Item2"}]
 ```
 
-- `skip` et `limit` sont des paramètres de **requête** (car absents du chemin `/items/`).
+- `skip` et `limit` sont des **query parameters** (car absents du path `/items/`).
 - Leurs valeurs par défaut (`0`, `10`) les rendent **optionnels**.
 - La conversion en `int` et la validation sont automatiques.
 
-## 2. Paramètre optionnel sans valeur par défaut
+## 2. Query parameter optionnel sans valeur par défaut
 
 En Python, pour rendre un paramètre optionnel, on lui donne une valeur par défaut. On utilise souvent `None` :
 
@@ -73,8 +73,8 @@ GET /items/3              -> 200  {"item_id":3}
 GET /items/3?q=salut      -> 200  {"item_id":3,"q":"salut"}
 ```
 
-- `item_id` : paramètre de **chemin**.
-- `q` : paramètre de **requête** (car pas dans le chemin) et **optionnel**.
+- `item_id` : **path parameter**.
+- `q` : **query parameter** (car pas dans le path) et **optionnel**.
 
 > `str | None = None` est la syntaxe moderne (Python 3.10+). Pour les versions antérieures : `Optional[str] = None` depuis `typing`.
 
@@ -120,7 +120,7 @@ GET /flags?court=off     -> 200  {"court":false}
 
 Les valeurs `0`, `false`, `off`, `no`, `n` deviennent `false`.
 
-## 5. Paramètres de requête multiples / listes
+## 5. Query parameters multiples / listes
 
 Pour recevoir plusieurs valeurs pour un même nom, on utilise une annotation `list` **avec `Query`** :
 
@@ -137,22 +137,22 @@ def lire_elements(q: list[str] | None = Query(default=None)):
 
 **Résultat attendu** : `GET /elements/?q=a&q=b&q=c` → `{"q":["a","b","c"]}`.
 
-> Important : pour les listes de paramètres de requête, déclarez explicitement `Query(default=...)`. Un simple `= None` ou `= []` sans `Query` ne déclenche pas la lecture des valeurs répétées (comportement constaté sur FastAPI 0.165).
+> Important : pour les listes de query parameters, déclarez explicitement `Query(default=...)`. Un simple `= None` ou `= []` sans `Query` ne déclenche pas la lecture des valeurs répétées (comportement constaté sur FastAPI 0.165).
 
-## 6. Paramètres de chemin et paramètres de requête
+## 6. Path parameters et query parameters
 
 | Type | Emplacement | Exemple | Déclaration |
 |------|-------------|---------|-------------|
-| Chemin | Dans l'URL | `/items/42` | Indiqué par `{item_id}` dans la route |
-| Requête | Après `?` | `/items?q=texte` | Argument **absent** du chemin |
+| Path | Dans l'URL | `/items/42` | Indiqué par `{item_id}` dans la route |
+| Query | Après `?` | `/items?q=texte` | Argument **absent** du path |
 
 **Fichier : `todo_app/main.py`**
 
 ```python
 @app.get("/users/{user_id}/items/{item_id}")
 def lire(user_id: int, item_id: str, q: str | None = None, court: bool = False):
-    # user_id, item_id -> chemin
-    # q, court -> requête
+    # user_id, item_id -> path
+    # q, court -> query
     ...
 ```
 
@@ -181,7 +181,7 @@ Tester dans `/docs` :
 
 ## Points clés
 
-- Les paramètres **absents du chemin** sont des paramètres de requête.
+- Les paramètres **absents du path** sont des query parameters.
 - Une valeur par défaut les rend **optionnels**.
 - Les types assurent conversion + validation automatiques.
 - Les booléens acceptent `true/false`, `1/0`, `yes/no`, `on/off`.
@@ -189,4 +189,4 @@ Tester dans `/docs` :
 
 ---
 
-Précédent : [Paramètres de chemin](03-parametres-de-chemin.md) | Suivant : [Corps de requête](05-corps-de-requete.md)
+Précédent : [Path parameters](03-parametres-de-chemin.md) | Suivant : [Request body](05-corps-de-requete.md)

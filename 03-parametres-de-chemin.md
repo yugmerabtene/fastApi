@@ -1,10 +1,10 @@
-# Chapitre 03 — Paramètres de chemin
+# Chapitre 03 — Path parameters
 
 ## Projet fil rouge — où en est-on ?
 
 ```text
 todo_app/
-└── main.py        ← [MODIFIÉ] on ajoute des routes à paramètres de chemin
+└── main.py        ← [MODIFIÉ] on ajoute des routes à path parameters
 ```
 
 Tous les codes vont dans **`todo_app/main.py`** (à ajouter à la suite du code existant).
@@ -13,16 +13,16 @@ Tous les codes vont dans **`todo_app/main.py`** (à ajouter à la suite du code 
 
 ## Objectifs
 
-- Déclarer des paramètres de chemin (path parameters).
+- Déclarer des path parameters.
 - Utiliser les types Python pour la validation automatique.
 - Comprendre l'ordre de déclaration des routes.
 - Découvrir les valeurs prédéfinies avec `Enum`.
 
 ---
 
-## 1. Paramètre de chemin simple
+## 1. Path parameter simple
 
-Un **paramètre de chemin** fait partie de l'URL. On le déclare entre accolades dans la route et comme argument de la fonction :
+Un **path parameter** fait partie de l'URL. On le déclare entre accolades dans la route et comme argument de la fonction :
 
 **Fichier : `todo_app/main.py`**
 
@@ -141,9 +141,9 @@ GET /modeles/resnet   -> 200  {"nom_modele":"resnet"}
 GET /modeles/vgg      -> 422  (valeur hors de l'Enum)
 ```
 
-La documentation affiche une **liste déroulante** avec les valeurs possibles. On hérite de `str` pour que la valeur soit sérialisée comme une chaîne dans le JSON et le schéma.
+La documentation affiche une **liste déroulante** avec les valeurs possibles. On hérite de `str` pour que la valeur soit convertie en chaîne par serialization dans le JSON et le schéma.
 
-## 6. Paramètre de chemin contenant un chemin (`:path`)
+## 6. Path parameter contenant un path (`:path`)
 
 Par défaut, un paramètre ne capture pas les `/`. Pour capturer un chemin complet :
 
@@ -169,7 +169,7 @@ Tester dans `/docs` :
 
 ## Points clés
 
-- Un paramètre de chemin se déclare `{nom}` dans la route + argument de la fonction.
+- Un path parameter se déclare `{nom}` dans la route + argument de la fonction.
 - Les **types** assurent conversion et validation automatiques (422 en cas d'erreur).
 - Déclarez les routes **fixes avant** les routes dynamiques.
 - `Enum` limite les valeurs possibles et enrichit la doc.
@@ -177,4 +177,4 @@ Tester dans `/docs` :
 
 ---
 
-Précédent : [Premiers pas](02-premiers-pas.md) | Suivant : [Paramètres de requête](04-parametres-de-requete.md)
+Précédent : [Premiers pas](02-premiers-pas.md) | Suivant : [Query parameters](04-parametres-de-requete.md)

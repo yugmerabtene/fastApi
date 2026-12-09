@@ -14,7 +14,7 @@ todo_app/
 
 > Cette architecture multi-fichiers est vérifiée par `_checks/test_ch14_files.py` (et la variante « tout dans main.py » par `_checks/test_ch14.py`).
 
-Dépendance :
+Dependency :
 
 ```bash
 pip install sqlalchemy
@@ -26,7 +26,7 @@ pip install sqlalchemy
 
 - Connecter FastAPI à une base SQL avec **SQLAlchemy 2.0**.
 - Déclarer des modèles ORM et des schémas Pydantic.
-- Utiliser une session via dépendance `yield`.
+- Utiliser une session via dependency `yield`.
 - Réaliser un CRUD complet.
 
 ---

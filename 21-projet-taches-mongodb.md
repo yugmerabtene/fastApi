@@ -126,7 +126,7 @@ def create_indexes(db):
 Points importants :
 
 - le client est créé une seule fois ;
-- `get_db` est une dépendance FastAPI ;
+- `get_db` est une dependency FastAPI ;
 - `_db` peut être remplacé dans les tests par une base `mongomock` ;
 - les index sont créés au démarrage.
 

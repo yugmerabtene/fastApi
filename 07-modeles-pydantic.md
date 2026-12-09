@@ -194,7 +194,7 @@ Corps attendu : `{"item": {"nom": "Souris", "prix": 5.0}}`.
 {"item_id":3,"nom":"Souris","description":null,"prix":5.0,"taxe":null,"tags":[],"image":null}
 ```
 
-## 6. Sérialiser / désérialiser (Pydantic v2)
+## 6. Serialize / deserialize (Pydantic v2)
 
 ```python
 item = Item(nom="Clavier", prix=49.9)
@@ -221,7 +221,7 @@ Tester dans `/docs` :
 - `Field` ajoute contraintes et métadonnées par champ.
 - Pydantic prend en charge les types riches (`UUID`, `datetime`, `set`, etc.).
 - `Body(embed=True)` enveloppe un modèle dans une clé.
-- `model_dump()` / `model_dump_json()` pour sérialiser (v2).
+- `model_dump()` / `model_dump_json()` pour serialize (v2).
 
 ---
 

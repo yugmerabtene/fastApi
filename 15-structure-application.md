@@ -25,7 +25,7 @@ Les fichiers `database.py`, `models.py`, `schemas.py` du chapitre 14 migrent dan
 
 - Organiser le code en plusieurs fichiers/modules.
 - Créer des routeurs avec `APIRouter`.
-- Composer une application modulaire (préfixes, tags, dépendances).
+- Composer une application modulaire (préfixes, tags, dependencies).
 
 ---
 
@@ -114,7 +114,7 @@ app/
 ├── database.py          # engine, SessionLocal, get_db
 ├── models.py            # modèles SQLAlchemy
 ├── schemas.py           # modèles Pydantic
-├── dependencies.py      # dépendances partagées (authentification, base de données...)
+├── dependencies.py      # dependencies partagées (authentification, base de données...)
 └── routers/
     ├── __init__.py
     ├── items.py
@@ -141,9 +141,9 @@ Combinaison des préfixes : `prefix` du routeur + `prefix` de `include_router`. 
 
 **Résultat attendu** : `GET /api/v1/items/5` → `{"item_id":5}`.
 
-## 7. Séparer les dépendances
+## 7. Séparer les dependencies
 
-On peut définir une dépendance commune (authentification, base de données) et l'appliquer à un routeur entier :
+On peut définir une dependency commune (authentification, base de données) et l'appliquer à un routeur entier :
 
 **Fichier : `todo_app/app/routers/items.py`**
 
@@ -172,7 +172,7 @@ uvicorn app.main:app --reload
 
 - **Par domaine métier** (users, items, commandes...).
 - **Une couche par responsabilité** : routes, schémas, modèles, services.
-- **Dépendances partagées** centralisées.
+- **Dependencies partagées** centralisées.
 - **Config** via `pydantic-settings` (variables d'environnement).
 
 ## Vérifier dans Swagger
@@ -190,9 +190,9 @@ Les groupes de tags `items` et `users` doivent apparaître dans la documentation
 - `APIRouter` regroupe des routes par domaine.
 - `prefix` et `tags` organisent URLs et documentation.
 - `app.include_router(...)` compose l'application.
-- On applique des dépendances/réponses à un routeur entier.
+- On applique des dependencies/réponses à un routeur entier.
 - Structurez par domaine et par responsabilité.
 
 ---
 
-Précédent : [Bases de données SQL](14-bases-de-donnees-sql.md) | Suivant : [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md)
+Précédent : [Bases de données SQL](14-bases-de-donnees-sql.md) | Suivant : [Background tasks et lifespan](16-taches-arriere-plan-et-lifespan.md)

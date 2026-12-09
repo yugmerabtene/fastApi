@@ -1,4 +1,4 @@
-# Chapitre 16 — Tâches de fond et lifespan
+# Chapitre 16 — Background tasks et lifespan
 
 ## Projet fil rouge — où en est-on ?
 
@@ -16,9 +16,9 @@ Les codes s'ajoutent dans **`todo_app/app/main.py`** (ou dans un module importé
 
 ## Objectifs
 
-- Exécuter des tâches après l'envoi de la réponse (`BackgroundTasks`).
+- Exécuter des background tasks après l'envoi de la réponse (`BackgroundTasks`).
 - Gérer le démarrage et l'arrêt de l'application (`lifespan`).
-- Connaître les limites des tâches de fond.
+- Connaître les limites des background tasks.
 
 ---
 
@@ -48,9 +48,9 @@ def notify(email: str, background_tasks: BackgroundTasks):
 **Résultat attendu** : `POST /notify/bob@example.com` → `200 {"message":"accepté"}` **immédiatement** ; l'e-mail part ensuite (ici, `envoyer_email` s'exécute après la réponse).
 
 - `add_task(fonction, *args, **kwargs)` planifie l'appel.
-- La tâche tourne dans le même processus.
+- La background task tourne dans le même processus.
 
-> Avec `TestClient`, les tâches de fond sont exécutées **avant** que le client reçoive la réponse (pratique pour tester).
+> Avec `TestClient`, les background tasks sont exécutées **avant** que le client reçoive la réponse (pratique pour tester).
 
 ## 2. `BackgroundTasks` et les fonctions asynchrones
 
@@ -71,12 +71,12 @@ def notify_async(email: str, tasks: BackgroundTasks):
 
 Une fonction synchrone est exécutée dans un pool de threads ; une fonction asynchrone dans la boucle d'événements.
 
-## 3. Limites des tâches de fond
+## 3. Limites des background tasks
 
 - Elles vivent dans le **même processus** : si le serveur redémarre, elles sont perdues.
 - Elles ne sont **pas** réparties sur plusieurs processus de travail.
 - Aucune nouvelle tentative (*retry*) automatique.
-Pour des tâches robustes (nouvelles tentatives, planification, plusieurs processus de travail), utilisez une **file de messages** : Celery, RQ, Dramatiq, ARQ, etc.
+Pour des background tasks robustes (nouvelles tentatives, planification, plusieurs processus de travail), utilisez une **message queue** : Celery, RQ, Dramatiq, ARQ, etc.
 
 ## 4. `lifespan` : démarrage et arrêt
 
@@ -130,11 +130,11 @@ On accède ensuite à `app.state.modele` dans les routes.
 
 ## 6. Anciens événements (dépréciés)
 
-Avant `lifespan`, on utilisait `@app.on_event("startup")` et `@app.on_event("shutdown")`. Ces décorateurs sont **dépréciés** : préférez `lifespan`.
+Avant `lifespan`, on utilisait `@app.on_event("startup")` et `@app.on_event("shutdown")`. Ces decorators sont **dépréciés** : préférez `lifespan`.
 
 ## 7. Tester le démarrage et l'arrêt
 
-Avec `TestClient` en gestionnaire de contexte, `lifespan` est déclenché :
+Avec `TestClient` en context manager, `lifespan` est déclenché :
 
 **Fichier : `todo_app/tests/test_lifespan.py`**
 
@@ -166,7 +166,7 @@ aient eu lieu.
 
 - `BackgroundTasks.add_task(...)` exécute du code **après** la réponse.
 - Idéal pour e-mails, journaux, notifications non bloquantes.
-- Pour des tâches fiables réparties sur plusieurs processus : Celery, RQ, ARQ...
+- Pour des background tasks fiables réparties sur plusieurs processus : Celery, RQ, ARQ...
 - `lifespan` gère démarrage (avant `yield`) et arrêt (après `yield`).
 - `@app.on_event` est déprécié au profit de `lifespan`.
 

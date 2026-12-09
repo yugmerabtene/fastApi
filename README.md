@@ -16,6 +16,14 @@ l'environnement et l'usage de Swagger.
 
 ---
 
+## Convention terminologique
+
+Les termes techniques sont conservés en anglais, avec une phrase française
+autour : `query parameters`, `path parameters`, `request body`, `response model`,
+`dependency injection`, `background tasks`, `serialization`, `hashing`,
+`routing`, `context manager`. Cette convention évite les calques et aligne le
+vocabulaire sur la documentation FastAPI.
+
 ## Prérequis
 
 - Python 3.8+ (3.10+ recommandé)
@@ -60,9 +68,9 @@ uvicorn main:app --reload
 |---|----------|---------|
 | 01 | [Introduction](01-introduction.md) | Qu'est-ce que FastAPI, pourquoi l'utiliser, écosystème |
 | 02 | [Premiers pas](02-premiers-pas.md) | Première application, routes, serveur de développement, documentation automatique |
-| 03 | [Paramètres de chemin](03-parametres-de-chemin.md) | Paramètres de chemin, types, ordre des routes |
-| 04 | [Paramètres de requête](04-parametres-de-requete.md) | Paramètres de requête, valeurs par défaut, booléens |
-| 05 | [Corps de requête](05-corps-de-requete.md) | Corps de requête, modèles Pydantic |
+| 03 | [Path parameters](03-parametres-de-chemin.md) | Path parameters, types, ordre des routes |
+| 04 | [Query parameters](04-parametres-de-requete.md) | Query parameters, valeurs par défaut, booléens |
+| 05 | [Request body](05-corps-de-requete.md) | Request body, modèles Pydantic |
 
 ### Partie 2 — Validation et modèles
 
@@ -78,7 +86,7 @@ uvicorn main:app --reload
 | # | Chapitre | Contenu |
 |---|----------|---------|
 | 10 | [Formulaires et fichiers](10-formulaires-et-fichiers.md) | Données de formulaire, envoi de fichiers, en-têtes et cookies |
-| 11 | [Dépendances](11-dependances.md) | Injection de dépendances, sous-dépendances, sécurité |
+| 11 | [Dependencies](11-dependances.md) | Dependency injection, sub-dependencies, sécurité |
 | 12 | [Sécurité](12-securite.md) | OAuth2, JWT, mot de passe, portées (*scopes*) |
 
 ### Partie 4 — Application et infrastructure
@@ -88,7 +96,7 @@ uvicorn main:app --reload
 | 13 | [Middleware et CORS](13-middleware-et-cors.md) | Intergiciels, CORS, requêtes entre origines différentes |
 | 14 | [Bases de données SQL](14-bases-de-donnees-sql.md) | SQLAlchemy, sessions, CRUD, migrations |
 | 15 | [Structure d'application](15-structure-application.md) | APIRouter, organisation multi-fichiers |
-| 16 | [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md) | BackgroundTasks, événements de démarrage et d'arrêt |
+| 16 | [Background tasks et lifespan](16-taches-arriere-plan-et-lifespan.md) | BackgroundTasks, événements de démarrage et d'arrêt |
 | 17 | [Tests](17-tests.md) | TestClient, pytest, tests d'intégration |
 
 ### Partie 5 — Performance et mise en production
@@ -210,6 +218,6 @@ python -m pytest tests -q
 Résultat attendu : `7 passed`.
 
 > Notes issues des tests réels (adaptations par rapport aux anciens exemples de la doc) :
-> - Les listes de paramètres de requête doivent utiliser `Query(default=...)` (un simple `= None` ne lit pas les valeurs répétées sur FastAPI 0.165).
+> - Les listes de query parameters doivent utiliser `Query(default=...)` (un simple `= None` ne lit pas les valeurs répétées sur FastAPI 0.165).
 > - Un unique `Body(...)` attend la valeur brute ; utilisez `Body(..., embed=True)` pour recevoir `{"cle": valeur}`.
 > - La constante de statut `422` s'appelle désormais `HTTP_422_UNPROCESSABLE_CONTENT` (l'ancienne `..._ENTITY` est dépréciée mais vaut toujours `422`).

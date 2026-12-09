@@ -50,7 +50,7 @@ GET /items/?q=ab     -> 422  (moins de 3 caractères)
 - `Query(...)` : les métadonnées (validation, doc).
 - `= None` : la valeur par défaut.
 
-## 2. Contraintes sur les paramètres de requête
+## 2. Contraintes sur les query parameters
 
 **Fichier : `todo_app/main.py`**
 
@@ -100,7 +100,7 @@ def lire_items(
 - `alias="item-query"` : le nom externe dans l'URL (`?item-query=...`) tandis que le paramètre Python reste `item_query`.
 - `deprecated=True` : marque le paramètre comme obsolète dans la documentation.
 
-## 4. Contraintes sur les paramètres de chemin
+## 4. Contraintes sur les path parameters
 
 `Path` fonctionne comme `Query` mais pour les segments d'URL :
 
@@ -198,4 +198,4 @@ Tester dans `/docs` :
 
 ---
 
-Précédent : [Corps de requête](05-corps-de-requete.md) | Suivant : [Modèles Pydantic](07-modeles-pydantic.md)
+Précédent : [Request body](05-corps-de-requete.md) | Suivant : [Modèles Pydantic](07-modeles-pydantic.md)

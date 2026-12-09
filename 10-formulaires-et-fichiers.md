@@ -263,4 +263,4 @@ curl -H "x-token: foo" http://127.0.0.1:8000/headers/
 
 ---
 
-Précédent : [Gestion des erreurs](09-gestion-des-erreurs.md) | Suivant : [Dépendances](11-dependances.md)
+Précédent : [Gestion des erreurs](09-gestion-des-erreurs.md) | Suivant : [Dependencies](11-dependances.md)

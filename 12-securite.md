@@ -5,12 +5,12 @@
 ```text
 todo_app/
 ├── main.py            ← [MODIFIÉ] routes /token et /users/me
-└── security.py        ← [NOUVEAU — recommandé] hachage + JWT + dépendance
+└── security.py        ← [NOUVEAU — recommandé] hashing + JWT + dependency
 ```
 
 Pour la lisibilité, tout est montré dans **`todo_app/main.py`**. En pratique, déplacez la partie sécurité dans `security.py` (et `app/security.py` après le chapitre 15).
 
-Dépendances à installer :
+Dependencies à installer :
 
 ```bash
 pip install "passlib[bcrypt]" pyjwt
@@ -21,8 +21,8 @@ pip install "passlib[bcrypt]" pyjwt
 ## Objectifs
 
 - Mettre en place une authentification par **mot de passe + JWT**.
-- Hacher les mots de passe avec bcrypt.
-- Protéger des routes via une dépendance d'authentification.
+- Hasher les mots de passe avec bcrypt.
+- Protéger des routes via une dependency d'authentification.
 - Comprendre les **scopes** OAuth2.
 
 ---
@@ -36,7 +36,7 @@ Le flux classique :
 3. Le client envoie ce token dans `Authorization: Bearer <token>`.
 4. Les routes protégées valident le token et identifient l'utilisateur.
 
-## 2. Hacher les mots de passe
+## 2. Hasher les mots de passe
 
 On ne stocke **jamais** un mot de passe en clair.
 
@@ -53,7 +53,7 @@ ok = pwd_context.verify("wonderland", hashed)  # True
 
 **Résultat attendu** : `ok` vaut `True`.
 
-> bcrypt limite l'entrée à 72 octets. Pour des phrases longues, on les pré-hache (par ex. SHA-256) avant bcrypt, ou on choisit un autre schéma (argon2).
+> bcrypt limite l'entrée à 72 octets. Pour des phrases longues, on les pre-hash (par ex. SHA-256) avant bcrypt, ou on choisit un autre schéma (argon2).
 
 ## 3. Le schéma OAuth2
 
@@ -68,7 +68,7 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 ```
 
 - `tokenUrl="token"` indique à `/docs` où obtenir un token (bouton *Authorize*).
-- Dans une dépendance, `oauth2_scheme` vaut le token ou lève `401` s'il manque.
+- Dans une dependency, `oauth2_scheme` vaut le token ou lève `401` s'il manque.
 
 ## 4. Créer et décoder un JWT (PyJWT)
 
@@ -95,7 +95,7 @@ def decode_token(token: str) -> dict:
 
 > `SECRET_KEY` doit être **long et aléatoire** (≥ 32 octets), stocké dans une variable d'environnement, jamais dans le code source.
 
-## 5. La dépendance d'authentification
+## 5. La dependency d'authentification
 
 **Fichier : `todo_app/security.py`**
 
@@ -246,7 +246,7 @@ def read_items(
 ## 9. Bonnes pratiques
 
 - Toujours du **HTTPS** en production.
-- Hacher les mots de passe (bcrypt/argon2).
+- Hasher les mots de passe (bcrypt/argon2).
 - `SECRET_KEY` en variable d'environnement, jamais commitée.
 - Durée de vie des tokens courte, avec rafraîchissement si besoin.
 - Utiliser `OAuth2PasswordBearer` + scopes pour la doc interactive.
@@ -263,7 +263,7 @@ Sans token, `GET /users/me` renvoie `401`. Un mot de passe incorrect renvoie
 
 ## Points clés
 
-- On hache les mots de passe (bcrypt) et on ne les stocke jamais en clair.
+- On hashe les mots de passe (bcrypt) et on ne les stocke jamais en clair.
 - `OAuth2PasswordBearer` extrait le token `Bearer`.
 - Le JWT contient un `sub` (identité) et une `exp` (expiration).
 - `get_current_user` protège les routes par `Depends`.
@@ -271,4 +271,4 @@ Sans token, `GET /users/me` renvoie `401`. Un mot de passe incorrect renvoie
 
 ---
 
-Précédent : [Dépendances](11-dependances.md) | Suivant : [Middleware et CORS](13-middleware-et-cors.md)
+Précédent : [Dependencies](11-dependances.md) | Suivant : [Middleware et CORS](13-middleware-et-cors.md)

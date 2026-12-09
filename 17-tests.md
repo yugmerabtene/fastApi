@@ -15,7 +15,7 @@ todo_app/
 
 > Ce chapitre est lui-même vérifié par `_checks/test_ch17.py` (pattern `dependency_overrides`, `TestClient`).
 
-Dépendances (souvent déjà présentes) :
+Dependencies (souvent déjà présentes) :
 
 ```bash
 pip install pytest httpx
@@ -97,9 +97,9 @@ def test_login_and_me():
 
 **Résultat attendu** : les deux tests passent.
 
-## 4. `dependency_overrides` : isoler les dépendances
+## 4. `dependency_overrides` : isoler les dependencies
 
-On remplace une dépendance réelle (ex. session de base de données, service externe) par une version de test :
+On remplace une dependency réelle (ex. session de base de données, service externe) par une version de test :
 
 **Fichier : `todo_app/tests/test_api.py`**
 
@@ -133,13 +133,13 @@ def test_override():
         app.dependency_overrides.clear()
 ```
 
-**Résultat attendu** : `test_override` passe ; après `clear()`, la dépendance réelle est rétablie.
+**Résultat attendu** : `test_override` passe ; après `clear()`, la dependency réelle est rétablie.
 
 C'est la technique recommandée pour injecter une **base de données de test** à la place de la base réelle.
 
 ## 5. Base de données de test
 
-Utilisez une base séparée (SQLite en mémoire) et surchargez `get_db` :
+Utilisez une base séparée (SQLite en mémoire) et remplacez `get_db` par une version de test :
 
 **Fichier : `todo_app/tests/conftest.py`**
 
@@ -208,16 +208,16 @@ def test_root(client):
 ## 7. Bonnes pratiques
 
 - Tester les cas **nominaux** et les cas **d'erreur** (401, 404, 422).
-- Surcharger les dépendances externes (base de données, courriel, services).
+- Faire de l'override sur les dependencies externes (base de données, courriel, services).
 - Vérifier le **schéma OpenAPI** si l'API est publique.
 - Garder les tests rapides et indépendants.
 
 ## Vérifier dans Swagger
 
-`GET /env` renvoie `{"env":"prod"}` dans Swagger, car la vraie dépendance est
+`GET /env` renvoie `{"env":"prod"}` dans Swagger, car la vraie dependency est
 utilisée.
 
-Les tests, eux, remplacent la dépendance par `override_settings` et obtiennent
+Les tests, eux, remplacent la dependency par `override_settings` et obtiennent
 `{"env":"test"}`. Swagger ne montre donc pas les substitutions réservées aux
 tests.
 
@@ -225,10 +225,10 @@ tests.
 
 - `TestClient` permet de tester sans serveur HTTP réel.
 - `pytest` organise et exécute les tests.
-- `app.dependency_overrides[...]` remplace une dépendance (base de données, configuration...).
+- `app.dependency_overrides[...]` remplace une dependency (base de données, configuration...).
 - Une base de données de test en mémoire (`StaticPool`) isole les tests.
 - Les fixtures pytest centralisent l'initialisation.
 
 ---
 
-Précédent : [Tâches de fond et lifespan](16-taches-arriere-plan-et-lifespan.md) | Suivant : [Async / await](18-async.md)
+Précédent : [Background tasks et lifespan](16-taches-arriere-plan-et-lifespan.md) | Suivant : [Async / await](18-async.md)

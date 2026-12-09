@@ -18,7 +18,7 @@ todo_app/
 - Comprendre la différence entre `async def` et `def` dans FastAPI.
 - Savoir quand utiliser l'asynchrone.
 - Éviter de bloquer la boucle d'événements.
-- Écrire des dépendances et bases de données asynchrones.
+- Écrire des dependencies et bases de données asynchrones.
 
 ---
 
@@ -114,9 +114,9 @@ async def threadpool():
 
 > Le code **gourmand en CPU** (calculs lourds) ne gagne rien à utiliser `async` : utilisez des processus de travail.
 
-## 5. Dépendances asynchrones
+## 5. Dependencies asynchrones
 
-Une dépendance peut être asynchrone :
+Une dependency peut être asynchrone :
 
 **Fichier : `todo_app/app/main.py`**
 
@@ -140,7 +140,7 @@ async def with_dep(value: str = Depends(dep)):
 
 **Résultat attendu** : `GET /dep` → `{"value":"dep"}`.
 
-FastAPI gère de façon transparente les dépendances synchrones comme les dépendances asynchrones.
+FastAPI gère de façon transparente les dependencies synchrones comme les dependencies asynchrones.
 
 ## 6. Clients HTTP asynchrones
 
@@ -224,7 +224,7 @@ Tester dans `/docs` :
 - Ne **jamais** bloquer la boucle avec du code synchrone dans une fonction `async def`.
 - Pour du code bloquant, utilisez `run_in_threadpool` ou une bibliothèque asynchrone.
 - Le code gourmand en CPU se traite avec des processus de travail, et non avec `async`.
-- Les dépendances et la base de données peuvent être asynchrones.
+- Les dependencies et la base de données peuvent être asynchrones.
 
 ---
 

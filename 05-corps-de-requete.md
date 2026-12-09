@@ -1,4 +1,4 @@
-# Chapitre 05 — Corps de requête
+# Chapitre 05 — Request body
 
 ## Projet fil rouge — où en est-on ?
 
@@ -13,16 +13,16 @@ Tous les codes vont dans **`todo_app/main.py`**.
 
 ## Objectifs
 
-- Comprendre ce qu'est un corps de requête (request body).
+- Comprendre ce qu'est un request body.
 - Définir des modèles de données avec Pydantic.
-- Combiner chemin, requête et corps dans une même fonction.
-- Utiliser la validation et la sérialisation automatiques.
+- Combiner path, query et request body dans une même fonction.
+- Utiliser la validation et la serialization automatiques.
 
 ---
 
-## 1. Qu'est-ce qu'un corps de requête ?
+## 1. Qu'est-ce qu'un request body ?
 
-Le **corps** (body) est la donnée envoyée par le client, généralement en **JSON** avec `POST`, `PUT` ou `PATCH`. Contrairement aux paramètres de chemin/requête, il n'apparaît pas dans l'URL.
+Le **request body** est la donnée envoyée par le client, généralement en **JSON** avec `POST`, `PUT` ou `PATCH`. Contrairement aux path/query parameters, il n'apparaît pas dans l'URL.
 
 ```http
 POST /items/
@@ -38,7 +38,7 @@ Content-Type: application/json
 
 ## 2. Définir un modèle Pydantic
 
-On décrit le corps avec une classe héritant de `BaseModel` :
+On décrit le request body avec une classe héritant de `BaseModel` :
 
 **Fichier : `todo_app/main.py`**
 
@@ -70,7 +70,7 @@ def creer_item(item: Item):
 
 ## 3. Validation automatique
 
-Si le corps est invalide (champ manquant, mauvais type), FastAPI renvoie une **erreur 422** détaillée :
+Si le request body est invalide (champ manquant, mauvais type), FastAPI renvoie une **erreur 422** détaillée :
 
 **Résultat attendu** pour `POST /items/` avec `{"description":"x","prix":1.0}` (champ `nom` manquant) :
 
@@ -113,7 +113,7 @@ def creer_item(item: Item):
 > Pydantic v2 : `item.model_dump()` (dict) et `item.model_dump_json()`.
 > Pydantic v1 : `item.dict()` et `item.json()`.
 
-## 5. Corps + chemin + requête ensemble
+## 5. Request body + path + query ensemble
 
 FastAPI distingue automatiquement chaque partie **selon le type** :
 
@@ -134,21 +134,21 @@ def maj_item(item_id: int, item: Item, q: str | None = None):
 {"item_id":7,"nom":"Souris","description":null,"prix":19.0,"taxe":null,"q":"ok"}
 ```
 
-- `item_id` : présent dans le chemin → **paramètre de chemin**.
-- `item: Item` : type Pydantic → **corps**.
-- `q` : type simple (`str`) absent du chemin → **paramètre de requête**.
+- `item_id` : présent dans le path → **path parameter**.
+- `item: Item` : type Pydantic → **request body**.
+- `q` : type simple (`str`) absent du path → **query parameter**.
 
 La règle :
 
 | Type de l'argument | Rôle |
 |--------------------|------|
-| Type simple + présent dans le chemin | Paramètre de **chemin** |
-| Type simple + absent du chemin | Paramètre de **requête** |
-| Type `BaseModel`/Pydantic | **Corps** |
+| Type simple + présent dans le path | **Path parameter** |
+| Type simple + absent du path | **Query parameter** |
+| Type `BaseModel`/Pydantic | **Request body** |
 
-## 6. Corps sans modèle (type simple)
+## 6. Request body sans modèle (type simple)
 
-On peut aussi envoyer un corps simple avec `Body` :
+On peut aussi envoyer un request body simple avec `Body` :
 
 **Fichier : `todo_app/main.py`** (penser à `from fastapi import Body`)
 
@@ -163,7 +163,7 @@ def echelle(importance: int = Body(..., embed=True)):
 
 **Résultat attendu** avec `{"importance":3}` → `{"importance":3}`.
 
-Le client envoie `{"importance": 3}`. `Body(...)` indique que c'est un corps (et `...` qu'il est requis) ; `embed=True` demande à FastAPI d'envelopper la valeur dans un objet sous la clé `importance`.
+Le client envoie `{"importance": 3}`. `Body(...)` indique que c'est un request body (et `...` qu'il est requis) ; `embed=True` demande à FastAPI d'envelopper la valeur dans un objet sous la clé `importance`.
 
 > Sans `embed=True`, un **unique** paramètre `Body` attend directement la valeur brute : le client enverrait alors simplement `3` (et non `{"importance": 3}`).
 
@@ -214,12 +214,12 @@ Tester dans `/docs` :
 
 ## Points clés
 
-- Le **corps** = données JSON envoyées (POST/PUT/PATCH), décrites par un modèle Pydantic.
-- Un modèle `BaseModel` est automatiquement lu, validé et sérialisé.
+- Le **request body** = données JSON envoyées (POST/PUT/PATCH), décrites par un modèle Pydantic.
+- Un modèle `BaseModel` est automatiquement lu, validé et converti par serialization.
 - Les champs sans valeur par défaut sont **requis**.
-- FastAPI sépare chemin / requête / corps selon les **types** et le **chemin**.
+- FastAPI sépare path / query / request body selon les **types** et le **path**.
 - Les erreurs de validation renvoient un **422** explicite.
 
 ---
 
-Précédent : [Paramètres de requête](04-parametres-de-requete.md) | Suivant : [Validations avancées](06-validations-avancees.md)
+Précédent : [Query parameters](04-parametres-de-requete.md) | Suivant : [Validations avancées](06-validations-avancees.md)

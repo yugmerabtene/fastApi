@@ -286,7 +286,7 @@ réutiliser dans un script.
 |----------|----------------|----------|
 | `Address already in use` | port 8000 occupé | arrêter l'autre serveur ou utiliser `--port 8001` |
 | `/docs` inaccessible | serveur arrêté ou mauvaise URL | relancer, vérifier le port |
-| `404` | route inexistante ou mauvais préfixe | vérifier le décorateur et le chemin |
+| `404` | route inexistante ou mauvais préfixe | vérifier le decorator et le chemin |
 | `422` | corps ou paramètre invalide | lire le détail, corriger le type |
 | `500` | exception dans le code | lire la trace dans le terminal |
 | modification non prise en compte | serveur sans `--reload` | relancer ou utiliser `fastapi dev` |
@@ -303,7 +303,7 @@ réutiliser dans un script.
 
 ## Points clés
 
-- Un environnement virtuel isole les dépendances du projet.
+- Un environnement virtuel isole les dependencies du projet.
 - `fastapi dev main.py` lance le serveur avec rechargement.
 - Swagger UI est disponible sur `/docs`.
 - **Try it out** permet d'envoyer de vraies requêtes.

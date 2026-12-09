@@ -208,7 +208,7 @@ Variables : `DATABASE_URL`, `SECRET_KEY`, `DEBUG`... (insensibles à la casse).
 - **Contrôle de santé** (`/health`) pour le répartiteur de charge.
 - **Journaux** structurés (JSON) et supervision (métriques, traces).
 - Définir des **limites de ressources** (CPU/RAM) par conteneur.
-- Figer les dépendances (`requirements.txt` / `uv.lock`) pour des constructions reproductibles.
+- Figer les dependencies (`requirements.txt` / `uv.lock`) pour des constructions reproductibles.
 - Sauvegardes et migrations de base (Alembic).
 
 ## 8. Contrôle de santé

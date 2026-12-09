@@ -212,7 +212,7 @@ class TacheRead(BaseModel):
     maj_le: datetime
 ```
 
-Le champ `id` est une chaîne, car `ObjectId` n'est pas sérialisable directement en
+Le champ `id` est une chaîne, car `ObjectId` n'est pas serializable directement en
 JSON par Pydantic.
 
 ## 8. Convertir un document
@@ -257,7 +257,7 @@ def creer_tache(tache: TacheCreate, db: Database = Depends(get_db)):
     return tache_depuis_document(document)
 ```
 
-La dépendance `get_db` renvoie une base MongoDB. Elle est définie dans
+La dependency `get_db` renvoie une base MongoDB. Elle est définie dans
 `database.py` et peut être remplacée dans les tests.
 
 ## 10. Filtres et pagination

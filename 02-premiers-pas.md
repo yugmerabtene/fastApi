@@ -50,7 +50,7 @@ Décomposons :
 
 - `from fastapi import FastAPI` : importe la classe principale.
 - `app = FastAPI()` : crée l'instance de l'application. `app` est le point d'entrée utilisé par le serveur.
-- `@app.get("/")` : un **décorateur** qui associe la fonction à la route `GET /`.
+- `@app.get("/")` : un **decorator** qui associe la fonction à la route `GET /`.
 - La fonction retourne un `dict`, que FastAPI convertit automatiquement en **JSON**.
 
 ## 3. Lancer le serveur
@@ -117,7 +117,7 @@ Le schéma OpenAPI brut est disponible sur <http://127.0.0.1:8000/openapi.json>.
 
 ## 6. Les méthodes HTTP
 
-Le décorateur détermine la méthode HTTP. FastAPI fournit un décorateur par méthode :
+Le decorator détermine la méthode HTTP. FastAPI fournit un decorator par méthode :
 
 ```python
 @app.get("/items")        # Lire
@@ -129,7 +129,7 @@ Le décorateur détermine la méthode HTTP. FastAPI fournit un décorateur par m
 
 ## 7. Réponse automatique en JSON
 
-Tout objet retourné (dict, list, modèle Pydantic, type simple) est sérialisé en JSON :
+Tout objet retourné (dict, list, modèle Pydantic, type simple) passe par la serialization JSON :
 
 **Fichier : `todo_app/main.py`** (ajout à la suite)
 
@@ -171,10 +171,10 @@ La page `/docs` doit lister ces routes. Le schéma brut est visible dans
 ## Points clés
 
 - `app = FastAPI()` crée l'application.
-- Les décorateurs `@app.get/post/...` définissent les routes.
+- Les decorators `@app.get/post/...` définissent les routes.
 - `fastapi dev main.py` (ou `uvicorn main:app --reload`) lance le serveur.
 - La documentation interactive est générée automatiquement sur `/docs` et `/redoc`.
 
 ---
 
-Précédent : [Introduction](01-introduction.md) | Suivant : [Paramètres de chemin](03-parametres-de-chemin.md)
+Précédent : [Introduction](01-introduction.md) | Suivant : [Path parameters](03-parametres-de-chemin.md)
